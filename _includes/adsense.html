@@ -1,0 +1,19 @@
+<!-- Espacio compartido para publicidad no invasiva (Google AdSense - banner inferior) -->
+{% if site.adsense.enabled and site.adsense.client != "" and site.adsense.slot_bottom != "" %}
+<aside class="ad-banner" aria-label="Publicidad">
+  <div class="ad-banner-inner">
+    <span class="ad-label">Publicidad</span>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client="{{ site.adsense.client }}"
+      data-ad-slot="{{ site.adsense.slot_bottom }}"
+      data-ad-format="horizontal"
+      data-full-width-responsive="true"
+    ></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+</aside>
+{% endif %}

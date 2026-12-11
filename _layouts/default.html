@@ -14,6 +14,9 @@
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+  {% if site.adsense.enabled and site.adsense.client != "" %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.client }}" crossorigin="anonymous"></script>
+  {% endif %}
 </head>
 <body
   class="{% if materia_actual %}has-subject{% else %}is-home{% endif %}"
@@ -26,6 +29,8 @@
   <main class="site-main">
     {{ content }}
   </main>
+
+  {% include adsense.html %}
 
   {% include footer.html materia_actual=materia_actual %}
 

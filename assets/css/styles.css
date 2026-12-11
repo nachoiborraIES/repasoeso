@@ -452,6 +452,32 @@ a {
   opacity: 0.9;
 }
 
+/* AdSense bottom banner (non-invasive) */
+.ad-banner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.ad-banner-inner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  min-height: 90px;
+}
+
+.ad-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
 /* Footer */
 .site-footer {
   background-color: var(--subject-color);

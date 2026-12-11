@@ -39,3 +39,7 @@ Para empezar, la web (y el fichero JSON de configuración correspondiente) permi
 - Inglés
 
 Dentro de la página de inicio de cada materia crea un menú lateral de prueba (configurable mediante fichero JSON), con alguna subsección, y haz que las páginas apunten de momento a "index.html".
+
+## Publicidad
+
+En un futuro, se quiere incluir publicidad (no muy invasiva) a través de Google AdSense. Se debería habilitar algún lugar (banner inferior o lateral) donde ubicarla.

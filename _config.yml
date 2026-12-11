@@ -7,6 +7,12 @@ url: "https://nachoiborraies.github.io"
 markdown: kramdown
 permalink: pretty
 
+# Configuración de Google AdSense (activar cuando se disponga de ID de cliente y bloque)
+adsense:
+  enabled: false
+  client: ""       # Ej: "ca-pub-XXXXXXXXXXXXXXXX"
+  slot_bottom: ""  # Ej: "1234567890"
+
 exclude:
   - agents.md
   - README.md
