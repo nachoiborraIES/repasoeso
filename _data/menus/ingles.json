@@ -1,0 +1,21 @@
+[
+  {
+    "titulo": "English Home",
+    "url": "index.html"
+  },
+  {
+    "titulo": "Grammar",
+    "hijos": [
+      { "titulo": "Verb Tenses Overview", "url": "index.html" },
+      { "titulo": "Conditionals and Passive Voice", "url": "index.html" },
+      { "titulo": "Reported Speech and Modals", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Vocabulary & Skills",
+    "hijos": [
+      { "titulo": "Phrasal Verbs & Collocations", "url": "index.html" },
+      { "titulo": "Writing: Essays and Emails", "url": "index.html" }
+    ]
+  }
+]

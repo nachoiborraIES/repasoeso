@@ -1,0 +1,31 @@
+[
+  {
+    "titulo": "Inicio de Matemáticas",
+    "url": "index.html"
+  },
+  {
+    "titulo": "Números y Álgebra",
+    "hijos": [
+      { "titulo": "Números enteros y racionales", "url": "index.html" },
+      { "titulo": "Potencias y raíces", "url": "index.html" },
+      { "titulo": "Polinomios y ecuaciones", "url": "index.html" },
+      { "titulo": "Sistemas de ecuaciones", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Geometría",
+    "hijos": [
+      { "titulo": "Teorema de Pitágoras y Tales", "url": "index.html" },
+      { "titulo": "Áreas y volúmenes", "url": "index.html" },
+      { "titulo": "Trigonometría", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Funciones y Estadística",
+    "hijos": [
+      { "titulo": "Funciones lineales y cuadráticas", "url": "index.html" },
+      { "titulo": "Estadística descriptiva", "url": "index.html" },
+      { "titulo": "Probabilidad", "url": "index.html" }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <a href="{{ '/' | relative_url }}" class="brand-link">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-title">{{ site.title }}</span>
+      </a>
+      {% if include.materia_actual %}
+        <span class="header-subject-badge">
+          {{ include.materia_actual.icono }} {{ include.materia_actual.nombre }}
+        </span>
+      {% endif %}
+    </div>
+
+    <nav class="header-nav" aria-label="Materias">
+      <a href="{{ '/' | relative_url }}" class="nav-pill {% unless include.materia_actual %}is-active{% endunless %}">
+        Inicio
+      </a>
+      {% for m in site.data.materias %}
+        <a
+          href="{{ m.url | relative_url }}"
+          class="nav-pill {% if include.materia_actual and include.materia_actual.id == m.id %}is-active{% endif %}"
+          style="--pill-color: {{ m.color }};"
+        >
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>{{ m.nombre }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

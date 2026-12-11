@@ -1,0 +1,30 @@
+[
+  {
+    "titulo": "Inicio de Física y Química",
+    "url": "index.html"
+  },
+  {
+    "titulo": "La materia y el átomo",
+    "hijos": [
+      { "titulo": "Estados de la materia y leyes de los gases", "url": "index.html" },
+      { "titulo": "Estructura atómica y tabla periódica", "url": "index.html" },
+      { "titulo": "Enlaces químicos", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Formulación y Reacciones",
+    "hijos": [
+      { "titulo": "Formulación inorgánica", "url": "index.html" },
+      { "titulo": "Ajuste de reacciones químicas", "url": "index.html" },
+      { "titulo": "Estequiometría", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Fuerzas, Movimiento y Energía",
+    "hijos": [
+      { "titulo": "Cinemática: MRU y MRUA", "url": "index.html" },
+      { "titulo": "Leyes de Newton", "url": "index.html" },
+      { "titulo": "Trabajo, potencia y energía", "url": "index.html" }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+title: "Repaso ESO y Bachillerato"
+description: "Recursos de estudio, apuntes y ejercicios de repaso para ESO y Bachillerato."
+lang: "es"
+baseurl: "/repasoeso"
+url: "https://nachoiborraies.github.io"
+
+markdown: kramdown
+permalink: pretty
+
+exclude:
+  - agents.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts/

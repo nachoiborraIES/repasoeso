@@ -1,0 +1,27 @@
+[
+  {
+    "titulo": "Inicio de Lengua Castellana",
+    "url": "index.html"
+  },
+  {
+    "titulo": "Ortografía y Morfología",
+    "hijos": [
+      { "titulo": "Reglas generales de acentuación", "url": "index.html" },
+      { "titulo": "Categorías gramaticales", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Sintaxis",
+    "hijos": [
+      { "titulo": "La oración simple", "url": "index.html" },
+      { "titulo": "Oraciones compuestas", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Literatura y Comentario de Texto",
+    "hijos": [
+      { "titulo": "Géneros y figuras literarias", "url": "index.html" },
+      { "titulo": "Edad Media y Siglo de Oro", "url": "index.html" }
+    ]
+  }
+]

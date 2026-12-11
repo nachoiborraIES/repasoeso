@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-info">
+      <strong>{{ site.title }}</strong>
+      {% if include.materia_actual %}
+        <span>· {{ include.materia_actual.nombre }}</span>
+      {% endif %}
+      <p class="footer-desc">{{ site.description }}</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ '/' | relative_url }}">Portada</a>
+      {% for m in site.data.materias %}
+        <a href="{{ m.url | relative_url }}">{{ m.nombre }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</footer>

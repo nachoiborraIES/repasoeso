@@ -1,0 +1,33 @@
+---
+layout: default
+title: Inicio
+---
+<section class="home-hero">
+  <h1>Recursos de estudio para ESO y Bachillerato</h1>
+  <p>
+    Materiales de repaso, resúmenes, esquemas y ejercicios organizados por materias y temas.
+    Selecciona una asignatura para explorar su índice de contenidos.
+  </p>
+</section>
+
+<section>
+  <h2 class="section-heading">Materias disponibles</h2>
+  <div class="subjects-grid">
+    {% for m in site.data.materias %}
+      <a
+        href="{{ m.url | relative_url }}"
+        class="subject-card"
+        style="--card-color: {{ m.color }}; --card-text: {{ m.color_texto }};"
+      >
+        <div>
+          <div class="subject-card-top">
+            <span class="subject-card-icon" aria-hidden="true">{{ m.icono }}</span>
+            <h3 class="subject-card-title">{{ m.nombre }}</h3>
+          </div>
+          <p class="subject-card-desc">{{ m.descripcion }}</p>
+        </div>
+        <span class="subject-card-cta">Explorar contenidos →</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

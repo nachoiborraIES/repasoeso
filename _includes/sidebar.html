@@ -1,0 +1,52 @@
+{% assign menu_items = site.data.menus[page.materia] %}
+<aside id="subject-sidebar" class="subject-sidebar" aria-label="Índice de contenidos">
+  <div class="sidebar-header">
+    <span class="sidebar-icon">{{ include.materia_actual.icono }}</span>
+    <div>
+      <div class="sidebar-eyebrow">Contenidos</div>
+      <div class="sidebar-title">{{ include.materia_actual.nombre }}</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    {% if menu_items %}
+      <ul class="sidebar-list">
+        {% for item in menu_items %}
+          {% if item.hijos %}
+            <li class="sidebar-item has-children">
+              <details class="sidebar-group">
+                <summary class="sidebar-group-title">
+                  <span>{{ item.titulo }}</span>
+                  <span class="chevron" aria-hidden="true">▸</span>
+                </summary>
+                <ul class="sidebar-sublist">
+                  {% for sub in item.hijos %}
+                    {% assign sub_href = sub.url %}
+                    {% assign first_char = sub_href | slice: 0, 1 %}
+                    {% unless sub_href contains '://' or first_char == '/' %}
+                      {% assign sub_href = '/materias/' | append: page.materia | append: '/' | append: sub_href %}
+                    {% endunless %}
+                    <li>
+                      <a href="{{ sub_href | relative_url }}" class="sidebar-link">{{ sub.titulo }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </details>
+            </li>
+          {% else %}
+            {% assign item_href = item.url %}
+            {% assign first_char = item_href | slice: 0, 1 %}
+            {% unless item_href contains '://' or first_char == '/' %}
+              {% assign item_href = '/materias/' | append: page.materia | append: '/' | append: item_href %}
+            {% endunless %}
+            <li class="sidebar-item">
+              <a href="{{ item_href | relative_url }}" class="sidebar-link is-top-level">{{ item.titulo }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="sidebar-empty">No hay contenidos configurados para esta materia.</p>
+    {% endif %}
+  </nav>
+</aside>

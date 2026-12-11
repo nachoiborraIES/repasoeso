@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% assign materia_actual = nil %}
+{% for m in site.data.materias %}
+  {% if m.id == page.materia %}
+    {% assign materia_actual = m %}
+  {% endif %}
+{% endfor %}
+
+<div class="subject-layout">
+  <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="subject-sidebar">
+    <span class="sidebar-toggle-icon">☰</span>
+    <span>Índice de contenidos</span>
+  </button>
+
+  {% include sidebar.html materia_actual=materia_actual %}
+
+  <article class="subject-content">
+    <div class="content-card">
+      <div class="content-breadcrumb">
+        <a href="{{ '/' | relative_url }}">Inicio</a>
+        <span>/</span>
+        <a href="{{ materia_actual.url | relative_url }}">{{ materia_actual.nombre }}</a>
+        {% if page.title and page.title != materia_actual.nombre %}
+          <span>/</span>
+          <span>{{ page.title }}</span>
+        {% endif %}
+      </div>
+
+      {{ content }}
+
+      {% if page.ejercicios or page.ejercicios_url %}
+        <section class="exercises-callout">
+          <h2>📝 Ejercicios de repaso</h2>
+          <p>Practica lo aprendido en este tema con las siguientes actividades:</p>
+          <div class="exercises-links">
+            {% if page.ejercicios_url %}
+              {% assign ej_href = page.ejercicios_url %}
+              {% assign ej_first = ej_href | slice: 0, 1 %}
+              {% unless ej_href contains '://' or ej_first == '/' %}
+                {% assign ej_href = '/materias/' | append: page.materia | append: '/' | append: ej_href %}
+              {% endunless %}
+              <a class="btn-exercise" href="{{ ej_href | relative_url }}">Ir a los ejercicios de repaso →</a>
+            {% endif %}
+            {% if page.ejercicios %}
+              {% for ej in page.ejercicios %}
+                {% assign ej_href = ej.url %}
+                {% assign ej_first = ej_href | slice: 0, 1 %}
+                {% unless ej_href contains '://' or ej_first == '/' %}
+                  {% assign ej_href = '/materias/' | append: page.materia | append: '/' | append: ej_href %}
+                {% endunless %}
+                <a class="btn-exercise" href="{{ ej_href | relative_url }}">{{ ej.titulo }} →</a>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </article>
+</div>

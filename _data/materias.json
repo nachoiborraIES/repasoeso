@@ -1,0 +1,62 @@
+[
+  {
+    "id": "matematicas",
+    "nombre": "Matemáticas",
+    "descripcion": "Álgebra, geometría, funciones, estadística y resolución de problemas.",
+    "icono": "📐",
+    "color": "#1d4ed8",
+    "color_claro": "#eff6ff",
+    "color_texto": "#ffffff",
+    "url": "/materias/matematicas/"
+  },
+  {
+    "id": "fisica-y-quimica",
+    "nombre": "Física y Química",
+    "descripcion": "Materia, energía, fuerzas, movimiento, reacciones químicas y formulación.",
+    "icono": "⚗️",
+    "color": "#0f766e",
+    "color_claro": "#f0fdfa",
+    "color_texto": "#ffffff",
+    "url": "/materias/fisica-y-quimica/"
+  },
+  {
+    "id": "geografia-e-historia",
+    "nombre": "Geografía e Historia",
+    "descripcion": "Prehistoria, Edad Antigua, Edad Media, Edad Moderna, Contemporánea y geografía.",
+    "icono": "🌍",
+    "color": "#b45309",
+    "color_claro": "#fffbeb",
+    "color_texto": "#ffffff",
+    "url": "/materias/geografia-e-historia/"
+  },
+  {
+    "id": "lengua-castellana",
+    "nombre": "Lengua Castellana",
+    "descripcion": "Gramática, sintaxis, ortografía, morfología, comentario de texto y literatura.",
+    "icono": "📖",
+    "color": "#be123c",
+    "color_claro": "#fff1f2",
+    "color_texto": "#ffffff",
+    "url": "/materias/lengua-castellana/"
+  },
+  {
+    "id": "llengua-valenciana",
+    "nombre": "Llengua Valenciana",
+    "descripcion": "Gramàtica, ortografia, morfologia, sintaxi, lèxic i literatura valenciana.",
+    "icono": "📚",
+    "color": "#7c3aed",
+    "color_claro": "#f5f3ff",
+    "color_texto": "#ffffff",
+    "url": "/materias/llengua-valenciana/"
+  },
+  {
+    "id": "ingles",
+    "nombre": "Inglés",
+    "descripcion": "Grammar, vocabulary, reading comprehension, writing and listening practice.",
+    "icono": "🇬🇧",
+    "color": "#0369a1",
+    "color_claro": "#f0f9ff",
+    "color_texto": "#ffffff",
+    "url": "/materias/ingles/"
+  }
+]

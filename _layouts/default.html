@@ -1,0 +1,34 @@
+{% assign materia_actual = nil %}
+{% if page.materia %}
+  {% for m in site.data.materias %}
+    {% if m.id == page.materia %}
+      {% assign materia_actual = m %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'es' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+</head>
+<body
+  class="{% if materia_actual %}has-subject{% else %}is-home{% endif %}"
+  {% if materia_actual %}
+  style="--subject-color: {{ materia_actual.color }}; --subject-light: {{ materia_actual.color_claro }}; --subject-text: {{ materia_actual.color_texto }};"
+  {% endif %}
+>
+  {% include header.html materia_actual=materia_actual %}
+
+  <main class="site-main">
+    {{ content }}
+  </main>
+
+  {% include footer.html materia_actual=materia_actual %}
+
+  <script src="{{ '/assets/js/menu.js' | relative_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "titulo": "Inicio de Geografía e Historia",
+    "url": "index.html"
+  },
+  {
+    "titulo": "Historia Antigua",
+    "hijos": [
+      { "titulo": "Mesopotamia", "url": "index.html" },
+      { "titulo": "Egipto", "url": "index.html" },
+      { "titulo": "Grecia", "url": "index.html" },
+      { "titulo": "Roma", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Edad Media",
+    "hijos": [
+      { "titulo": "La invasión musulmana y Al-Ándalus", "url": "index.html" },
+      { "titulo": "El feudalismo en Europa", "url": "index.html" },
+      { "titulo": "Los reinos cristianos peninsulares", "url": "index.html" }
+    ]
+  },
+  {
+    "titulo": "Geografía Física y Humana",
+    "hijos": [
+      { "titulo": "Relieve y climas", "url": "index.html" },
+      { "titulo": "Población y sectores económicos", "url": "index.html" }
+    ]
+  }
+]
