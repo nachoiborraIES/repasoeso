@@ -1,0 +1,588 @@
+---
+layout: materia
+materia: fisica-y-quimica
+title: "Ejercicios: La materia y sus propiedades"
+---
+<style>
+  .calc-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+  }
+  .calc-input-row[hidden] {
+    display: none;
+  }
+  .calc-input {
+    flex: 1;
+    min-width: 180px;
+    max-width: 280px;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    color: var(--text-main);
+    background: #ffffff;
+    outline: none;
+  }
+  .calc-input:focus {
+    border-color: var(--subject-color);
+  }
+  .calc-input.is-correct {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+  .calc-input.is-wrong {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  .calc-unit {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+</style>
+
+<h1>Ejercicios: La materia y sus propiedades</h1>
+<p>
+  Repasa con <strong>30 ejercicios variados</strong> sobre sustancias puras y mezclas, disoluciones, solubilidad,
+  concentración y cálculo de densidad. En los ejercicios de cálculo, resuélvelos en papel e introduce el resultado numérico.
+</p>
+
+<div class="quiz-controls">
+  <div class="quiz-mode-group" role="group" aria-label="Bloque de ejercicios">
+    <button type="button" class="quiz-mode-btn is-active" data-mode="todos">Todos (30)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="mezclas">Sustancias y mezclas (12)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="disoluciones">Disoluciones (10)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="densidad">Propiedades y densidad (8)</button>
+  </div>
+  <div id="quiz-score" class="quiz-score">Aciertos: 0 / 0</div>
+</div>
+
+<div id="quiz-prompt-badge" class="quiz-prompt-badge">Cargando ejercicio...</div>
+
+<div id="quiz-text-box" class="quiz-text-box"></div>
+
+<div id="quiz-options" class="quiz-options" aria-label="Opciones de respuesta"></div>
+
+<div id="quiz-calc-box" class="calc-input-row" hidden>
+  <input type="text" id="quiz-calc-input" class="calc-input" autocomplete="off" placeholder="Escribe el resultado...">
+  <span id="quiz-calc-unit" class="calc-unit"></span>
+</div>
+
+<div class="quiz-actions">
+  <button type="button" id="quiz-check-btn" class="btn-quiz-primary" disabled>Comprobar respuesta</button>
+  <button type="button" id="quiz-next-btn" class="btn-quiz-secondary">Siguiente ejercicio →</button>
+  <a href="{{ '/materias/fisica-y-quimica/materia.html' | relative_url }}" class="btn-quiz-secondary">← Volver a la teoría</a>
+</div>
+
+<div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+<script>
+(function () {
+  var EJERCICIOS = [
+    // --- SUSTANCIAS PURAS Y MEZCLAS (12) ---
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "El granito, el agua mineral, el zumo con pulpa y un puñado de tierra son ejemplos de:",
+      opciones: ["Mezclas", "Sustancias puras", "Sustancias simples", "Compuestos químicos"],
+      correcta: 0,
+      explicacion: "Todos ellos están formados por dos o más sustancias en proporciones variables, por lo que son mezclas."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "El oro (Au) de un lingote y un diamante puro (carbono) son:",
+      opciones: ["Sustancias simples", "Compuestos", "Mezclas homogéneas", "Mezclas heterogéneas"],
+      correcta: 0,
+      explicacion: "Tanto el oro como el diamante están formados por átomos de un único elemento químico."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "El agua destilada y el agua mineral son transparentes. ¿Cuál es una mezcla y por qué?",
+      opciones: [
+        "El agua mineral, porque contiene sales minerales disueltas",
+        "El agua destilada, porque está formada por hidrógeno y oxígeno",
+        "Ambas son sustancias puras por ser transparentes",
+        "El agua mineral, porque presenta dos fases visibles"
+      ],
+      correcta: 0,
+      explicacion: "El agua destilada es H₂O pura (un compuesto), mientras que el agua mineral es una disolución de agua y sales minerales."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "¿Por qué el agua (H₂O) es un compuesto y el oxígeno (O₂) es una sustancia simple?",
+      opciones: [
+        "Porque el agua une dos elementos distintos (H y O) y el O₂ solo tiene un elemento",
+        "Porque el agua es líquida y el oxígeno es un gas",
+        "Porque el agua se separa por filtración y el oxígeno no",
+        "Porque el oxígeno es una mezcla de gases"
+      ],
+      correcta: 0,
+      explicacion: "Un compuesto está formado por dos o más elementos unidos químicamente en proporción fija; una sustancia simple, por un solo elemento."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "Obtener hidrógeno y oxígeno a partir del agua (mediante corriente eléctrica) es un proceso:",
+      opciones: ["Químico", "Físico", "De decantación", "De filtración"],
+      correcta: 0,
+      explicacion: "Al descomponer un compuesto en sus elementos cambian las sustancias iniciales, por lo que es un proceso químico."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "Separar agua y aceite dejando reposar la mezcla es un proceso:",
+      opciones: ["Físico", "Químico", "Nuclear", "De síntesis"],
+      correcta: 0,
+      explicacion: "El agua y el aceite siguen siendo las mismas sustancias antes y después de separarlos; es una separación física."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "Comparamos el chocolate con almendras y el agua de mar. ¿Cuál es una mezcla heterogénea?",
+      opciones: [
+        "El chocolate con almendras, porque se distinguen sus componentes a simple vista",
+        "El agua de mar, porque tiene sal disuelta",
+        "Ambas son mezclas homogéneas",
+        "Ninguna de las dos es una mezcla"
+      ],
+      correcta: 0,
+      explicacion: "En el chocolate con almendras se observan fases distintas; en el agua de mar la composición es uniforme."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "Un batido de cacao que presenta posos en el fondo del vaso es:",
+      opciones: ["Una mezcla heterogénea", "Una mezcla homogénea", "Una sustancia simple", "Un compuesto"],
+      correcta: 0,
+      explicacion: "Al tener posos en el fondo, presenta zonas con distinta composición (dos fases)."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "El hierro, el cobre, la sal pura (NaCl) y el azúcar puro son todas:",
+      opciones: [
+        "Sustancias puras (simples las dos primeras, compuestos las dos últimas)",
+        "Mezclas homogéneas",
+        "Mezclas heterogéneas",
+        "Sustancias simples"
+      ],
+      correcta: 0,
+      explicacion: "Hierro y cobre son sustancias simples; la sal y el azúcar puros son compuestos químicos."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "El agua destilada y unos cubitos de hielo hechos con agua destilada están en el mismo vaso. ¿Cuántas sustancias y cuántas fases hay?",
+      opciones: [
+        "1 sustancia y 2 fases",
+        "2 sustancias y 2 fases",
+        "1 sustancia y 1 fase",
+        "2 sustancias y 1 fase"
+      ],
+      correcta: 0,
+      explicacion: "Todo el sistema es una única sustancia (H₂O) repartida en dos fases visibles: líquida y sólida."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "Al disolver un poco de azúcar en agua y remover hasta que desaparezca por completo, se forma:",
+      opciones: [
+        "Una mezcla homogénea (disolución)",
+        "Una mezcla heterogénea",
+        "Un compuesto químico nuevo",
+        "Una sustancia simple"
+      ],
+      correcta: 0,
+      explicacion: "El azúcar queda repartido uniformemente en el agua formando una única fase: una disolución."
+    },
+    {
+      bloque: "mezclas",
+      tipo: "choice",
+      enunciado: "¿Cuál de los siguientes grupos contiene ÚNICAMENTE mezclas homogéneas?",
+      opciones: [
+        "Aire, agua con sal y colonia",
+        "Aire, granito y agua con arena",
+        "Ensalada, agua con sal y vinagre",
+        "Oro, agua destilada y latón"
+      ],
+      correcta: 0,
+      explicacion: "El aire, el agua salada y la colonia tienen aspecto uniforme y una sola fase."
+    },
+
+    // --- DISOLUCIONES Y SOLUBILIDAD (10) ---
+    {
+      bloque: "disoluciones",
+      tipo: "choice",
+      enunciado: "Mezclamos agua y azúcar en el vaso 1, y agua y aceite en el vaso 2. ¿Cuál es una disolución y cuál su soluto?",
+      opciones: [
+        "El vaso 1; su soluto es el azúcar",
+        "El vaso 2; su soluto es el aceite",
+        "El vaso 1; su soluto es el agua",
+        "Ambos son disoluciones"
+      ],
+      correcta: 0,
+      explicacion: "El azúcar se disuelve en el agua formando una mezcla homogénea (disolución), donde el azúcar es el soluto."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "choice",
+      enunciado: "En el latón (70 % cobre y 30 % zinc), ¿cuál es el soluto y qué tipo de disolución es?",
+      opciones: [
+        "Soluto: zinc · Tipo: sólido en sólido",
+        "Soluto: cobre · Tipo: sólido en sólido",
+        "Soluto: zinc · Tipo: líquido en sólido",
+        "Soluto: cobre · Tipo: sólido en líquido"
+      ],
+      correcta: 0,
+      explicacion: "El zinc está en menor proporción (30 %), por lo que es el soluto; ambos metales son sólidos."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "choice",
+      enunciado: "En el agua con gas (99,5 % agua y 0,5 % CO₂), el soluto y el disolvente son:",
+      opciones: [
+        "Soluto: CO₂ (gas) · Disolvente: agua (líquido)",
+        "Soluto: agua (líquido) · Disolvente: CO₂ (gas)",
+        "Soluto: CO₂ (líquido) · Disolvente: agua (gas)",
+        "No hay soluto, es una sustancia pura"
+      ],
+      correcta: 0,
+      explicacion: "El CO₂ es el componente minoritario (soluto gaseoso) disuelto en el agua (disolvente líquido)."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "choice",
+      enunciado: "Si añadimos azúcar al agua salada y se disuelve completamente, ¿cuántos solutos hay ahora?",
+      opciones: ["2 solutos (sal y azúcar)", "1 soluto", "3 solutos", "0 solutos"],
+      correcta: 0,
+      explicacion: "Una disolución tiene un único disolvente (el agua), pero puede tener varios solutos (en este caso, sal y azúcar)."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "number",
+      enunciado: "Disolvemos 4 g de sal hasta obtener 250 mL de disolución. Calcula la concentración en g/L.",
+      unidad: "g/L",
+      respuestas: [16],
+      explicacion: "250 mL = 0,25 L. Concentración = 4 g / 0,25 L = 16 g/L."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "number",
+      enunciado: "Frasco A: 12 g de sal en 0,25 L. Frasco B: 20 g de sal en 0,50 L. Calcula la concentración en g/L del frasco A (el más concentrado).",
+      unidad: "g/L",
+      respuestas: [48],
+      explicacion: "Frasco A: 12 / 0,25 = 48 g/L. Frasco B: 20 / 0,50 = 40 g/L. Aunque B tiene más sal, A está más concentrado."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "number",
+      enunciado: "Para la merienda preparas 0,50 L de limonada con 20 g de azúcar. Calcula la concentración de azúcar en g/L.",
+      unidad: "g/L",
+      respuestas: [40],
+      explicacion: "Concentración = 20 g / 0,50 L = 40 g/L."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "number",
+      enunciado: "Una botella contiene 330 mL de té frío y 9,9 g de azúcar. Expresa el volumen en litros y calcula la concentración en g/L.",
+      unidad: "g/L",
+      respuestas: [30],
+      explicacion: "330 mL = 0,33 L. Concentración = 9,9 g / 0,33 L = 30 g/L."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "number",
+      enunciado: "A 20 °C, en 100 g de agua se disuelven como máximo 36 g de sal. Si añadimos 40 g y removemos, ¿cuántos gramos quedan sin disolver en el fondo?",
+      unidad: "g",
+      respuestas: [4],
+      explicacion: "Se disuelve el máximo permitido (36 g) y el exceso queda en el fondo: 40 − 36 = 4 g."
+    },
+    {
+      bloque: "disoluciones",
+      tipo: "number",
+      enunciado: "Con los datos anteriores (máximo 36 g de sal en 100 g de agua a 20 °C), ¿cuántos gramos de sal como máximo se pueden disolver en 200 g de agua a 20 °C?",
+      unidad: "g",
+      respuestas: [72],
+      explicacion: "Al haber el doble de agua (200 g frente a 100 g), se disuelve el doble de soluto: 36 × 2 = 72 g."
+    },
+
+    // --- PROPIEDADES Y DENSIDAD (8) ---
+    {
+      bloque: "densidad",
+      tipo: "choice",
+      enunciado: "¿Qué instrumento mide la masa y cuál mide el peso?",
+      opciones: [
+        "La balanza mide la masa y el dinamómetro el peso",
+        "El dinamómetro mide la masa y la balanza el peso",
+        "La probeta mide la masa y la balanza el peso",
+        "Ambos se miden con la balanza"
+      ],
+      correcta: 0,
+      explicacion: "La masa (en kg) se mide con la balanza y el peso (fuerza en N) con el dinamómetro."
+    },
+    {
+      bloque: "densidad",
+      tipo: "choice",
+      enunciado: "Si llevamos una piedra de 6 kg de la Tierra a la Luna:",
+      opciones: [
+        "Su masa sigue siendo 6 kg, pero su peso en la Luna es menor",
+        "Su masa disminuye y su peso se mantiene igual",
+        "Tanto su masa como su peso aumentan",
+        "Su masa pasa a ser 0 kg"
+      ],
+      correcta: 0,
+      explicacion: "La masa es la cantidad de materia y no varía; el peso depende de la gravedad, que es menor en la Luna."
+    },
+    {
+      bloque: "densidad",
+      tipo: "number",
+      enunciado: "Una probeta tiene 45 mL de agua. Al sumergir una piedra, el nivel sube hasta 63 mL. ¿Cuál es el volumen de la piedra en cm³?",
+      unidad: "cm³",
+      respuestas: [18],
+      explicacion: "V = V_final − V_inicial = 63 − 45 = 18 mL. Como 1 mL = 1 cm³, el volumen es 18 cm³."
+    },
+    {
+      bloque: "densidad",
+      tipo: "number",
+      enunciado: "Un bloque metálico tiene una masa de 156 g y un volumen de 20 cm³. Calcula su densidad en g/cm³.",
+      unidad: "g/cm³",
+      respuestas: [7.8],
+      explicacion: "ρ = m / V = 156 g / 20 cm³ = 7,8 g/cm³."
+    },
+    {
+      bloque: "densidad",
+      tipo: "number",
+      enunciado: "El aceite de oliva tiene una densidad de 0,92 g/cm³. ¿A cuántos kg/m³ equivale?",
+      unidad: "kg/m³",
+      respuestas: [920],
+      explicacion: "Como 1 g/cm³ = 1000 kg/m³, multiplicamos por 1000: 0,92 × 1000 = 920 kg/m³."
+    },
+    {
+      bloque: "densidad",
+      tipo: "number",
+      enunciado: "Calcula la masa en gramos de 250 cm³ de etanol sabiendo que su densidad es 0,79 g/cm³.",
+      unidad: "g",
+      respuestas: [197.5],
+      explicacion: "m = ρ × V = 0,79 g/cm³ × 250 cm³ = 197,5 g."
+    },
+    {
+      bloque: "densidad",
+      tipo: "number",
+      enunciado: "Si la densidad de la madera de pino es 0,50 g/cm³, ¿qué volumen en cm³ ocupa un trozo de 120 g?",
+      unidad: "cm³",
+      respuestas: [240],
+      explicacion: "V = m / ρ = 120 g / 0,50 g/cm³ = 240 cm³."
+    },
+    {
+      bloque: "densidad",
+      tipo: "choice",
+      enunciado: "Si cortamos una barra homogénea de aluminio por la mitad, la densidad de cada trozo:",
+      opciones: [
+        "Permanece igual, porque la densidad es una propiedad característica",
+        "Se reduce a la mitad",
+        "Se duplica",
+        "Depende del tamaño del trozo"
+      ],
+      correcta: 0,
+      explicacion: "La densidad es una propiedad intensiva/característica: no depende del tamaño de la muestra."
+    }
+  ];
+
+  var modo = "todos";
+  var cola = [];
+  var actual = null;
+  var seleccion = null;
+  var respondido = false;
+  var aciertos = 0;
+  var intentos = 0;
+
+  var elModeBtns = document.querySelectorAll(".quiz-mode-btn");
+  var elScore = document.getElementById("quiz-score");
+  var elPromptBadge = document.getElementById("quiz-prompt-badge");
+  var elTextBox = document.getElementById("quiz-text-box");
+  var elOptions = document.getElementById("quiz-options");
+  var elCalcBox = document.getElementById("quiz-calc-box");
+  var elCalcInput = document.getElementById("quiz-calc-input");
+  var elCalcUnit = document.getElementById("quiz-calc-unit");
+  var elCheckBtn = document.getElementById("quiz-check-btn");
+  var elNextBtn = document.getElementById("quiz-next-btn");
+  var elFeedback = document.getElementById("quiz-feedback");
+
+  function barajar(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function reconstruirCola() {
+    var filtrados = EJERCICIOS.filter(function (item) {
+      return modo === "todos" || item.bloque === modo;
+    });
+    cola = barajar(filtrados);
+  }
+
+  function actualizarMarcador() {
+    elScore.textContent = "Aciertos: " + aciertos + " / " + intentos;
+  }
+
+  function renderOpciones() {
+    elOptions.innerHTML = "";
+    actual.opciones.forEach(function (op, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-option-btn";
+      btn.textContent = op;
+
+      if (seleccion === idx) {
+        btn.classList.add("is-selected");
+      }
+
+      if (respondido) {
+        btn.disabled = true;
+        if (idx === actual.correcta) {
+          btn.classList.add("is-correct");
+        } else if (idx === seleccion) {
+          btn.classList.add("is-wrong");
+        }
+      } else {
+        btn.addEventListener("click", function () {
+          seleccion = idx;
+          renderOpciones();
+          elCheckBtn.disabled = false;
+        });
+      }
+
+      elOptions.appendChild(btn);
+    });
+  }
+
+  function cargarSiguiente() {
+    if (cola.length === 0) {
+      reconstruirCola();
+    }
+    actual = cola.pop();
+    seleccion = null;
+    respondido = false;
+
+    elTextBox.textContent = actual.enunciado;
+    elFeedback.hidden = true;
+    elFeedback.className = "quiz-feedback";
+    elFeedback.innerHTML = "";
+    elCheckBtn.disabled = true;
+    elCheckBtn.hidden = false;
+    elNextBtn.textContent = "Saltar ejercicio →";
+    elCalcInput.value = "";
+    elCalcInput.disabled = false;
+    elCalcInput.className = "calc-input";
+    elCalcUnit.textContent = "";
+
+    if (actual.tipo === "choice") {
+      elPromptBadge.textContent = "Selecciona la opción correcta:";
+      elOptions.hidden = false;
+      elCalcBox.hidden = true;
+      renderOpciones();
+    } else {
+      elPromptBadge.textContent = "Calcula en papel y escribe el resultado numérico:";
+      elOptions.hidden = true;
+      elOptions.innerHTML = "";
+      elCalcBox.hidden = false;
+      elCalcUnit.textContent = actual.unidad || "";
+      setTimeout(function () {
+        elCalcInput.focus();
+      }, 30);
+    }
+  }
+
+  function comprobarRespuesta() {
+    if (respondido || !actual) return;
+
+    var esCorrecta = false;
+    if (actual.tipo === "choice") {
+      if (seleccion === null) return;
+      esCorrecta = seleccion === actual.correcta;
+    } else {
+      var raw = elCalcInput.value.trim().replace(",", ".");
+      var match = raw.match(/-?\d+(\.\d+)?/);
+      if (!match) return;
+      var num = parseFloat(match[0]);
+      esCorrecta = actual.respuestas.some(function (r) {
+        return Math.abs(num - r) < 0.01;
+      });
+      elCalcInput.disabled = true;
+      elCalcInput.classList.add(esCorrecta ? "is-correct" : "is-wrong");
+    }
+
+    respondido = true;
+    intentos += 1;
+    if (esCorrecta) aciertos += 1;
+
+    var respuestaTexto =
+      actual.tipo === "choice"
+        ? actual.opciones[actual.correcta]
+        : String(actual.respuestas[0]).replace(".", ",") + (actual.unidad ? " " + actual.unidad : "");
+
+    elFeedback.className = "quiz-feedback " + (esCorrecta ? "is-ok" : "is-ko");
+    elFeedback.innerHTML =
+      '<p class="quiz-feedback-title">' +
+      (esCorrecta ? "¡Correcto!" : "Respuesta correcta: " + respuestaTexto) +
+      "</p><p>" +
+      actual.explicacion +
+      "</p>";
+    elFeedback.hidden = false;
+
+    elCheckBtn.hidden = true;
+    elNextBtn.textContent = "Siguiente ejercicio →";
+    actualizarMarcador();
+    if (actual.tipo === "choice") {
+      renderOpciones();
+    }
+  }
+
+  elCalcInput.addEventListener("input", function () {
+    if (!respondido) {
+      elCheckBtn.disabled = elCalcInput.value.trim() === "";
+    }
+  });
+
+  elCalcInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (!respondido && !elCheckBtn.disabled) {
+        comprobarRespuesta();
+      } else if (respondido) {
+        cargarSiguiente();
+      }
+    }
+  });
+
+  elModeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      elModeBtns.forEach(function (b) {
+        b.classList.remove("is-active");
+      });
+      btn.classList.add("is-active");
+      modo = btn.dataset.mode || "todos";
+      reconstruirCola();
+      cargarSiguiente();
+    });
+  });
+
+  elCheckBtn.addEventListener("click", comprobarRespuesta);
+  elNextBtn.addEventListener("click", cargarSiguiente);
+
+  reconstruirCola();
+  actualizarMarcador();
+  cargarSiguiente();
+})();
+</script>
