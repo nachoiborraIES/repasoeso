@@ -1,0 +1,36 @@
+---
+layout: materia
+materia: lengua-castellana
+title: "Ejercicios: Acentuación"
+---
+<h1>Ejercicios de acentuación</h1>
+<p>
+  Practica las reglas generales de acentuación (agudas, llanas, esdrújulas, hiatos) y los acentos especiales
+  (tilde diacrítica, interrogativos, exclamativos y adverbios en <em>-mente</em>).
+  Elige si la palabra va sin tilde o en qué vocal debe llevarla.
+</p>
+
+<div class="quiz-controls">
+  <div class="quiz-mode-group" role="group" aria-label="Modo de práctica">
+    <button type="button" class="quiz-mode-btn is-active" data-mode="todos">Todos (48)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="general">Reglas generales (28)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="especial">Acentos especiales (20)</button>
+  </div>
+  <div id="quiz-score" class="quiz-score">Aciertos: 0 / 0</div>
+</div>
+
+<div id="quiz-prompt-badge" class="quiz-prompt-badge">Cargando ejercicio...</div>
+
+<div id="quiz-text-box" class="quiz-text-box"></div>
+
+<div id="quiz-options" class="quiz-options" aria-label="Opciones de acentuación"></div>
+
+<div class="quiz-actions">
+  <button type="button" id="quiz-check-btn" class="btn-quiz-primary" disabled>Comprobar respuesta</button>
+  <button type="button" id="quiz-next-btn" class="btn-quiz-secondary">Saltar palabra →</button>
+  <a href="{{ '/materias/lengua-castellana/acentuacion.html' | relative_url }}" class="btn-quiz-secondary">← Volver a la teoría</a>
+</div>
+
+<div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+<script src="{{ '/assets/js/ejercicios-acentuacion.js' | relative_url }}"></script>

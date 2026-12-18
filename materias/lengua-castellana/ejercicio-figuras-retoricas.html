@@ -1,0 +1,36 @@
+---
+layout: materia
+materia: lengua-castellana
+title: "Ejercicios: Figuras retóricas o literarias"
+---
+<h1>Ejercicios de figuras retóricas o literarias</h1>
+<p>
+  Pon a prueba lo aprendido identificando las figuras literarias presentes en cada texto.
+  El ejercicio te indicará si debes seleccionar <strong>1</strong> o <strong>2</strong> figuras.
+  Al comprobar tu respuesta, verás resaltada en el texto la parte exacta donde aparece cada figura.
+</p>
+
+<div class="quiz-controls">
+  <div class="quiz-mode-group" role="group" aria-label="Modo de práctica">
+    <button type="button" class="quiz-mode-btn is-active" data-mode="todos">Todos (1 o 2 figuras)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="simples">Solo 1 figura (120)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="combinados">Combinados: 2 figuras (20)</button>
+  </div>
+  <div id="quiz-score" class="quiz-score">Aciertos: 0 / 0</div>
+</div>
+
+<div id="quiz-prompt-badge" class="quiz-prompt-badge">Cargando ejercicio...</div>
+
+<div id="quiz-text-box" class="quiz-text-box"></div>
+
+<div id="quiz-options" class="quiz-options" aria-label="Opciones de figuras retóricas"></div>
+
+<div class="quiz-actions">
+  <button type="button" id="quiz-check-btn" class="btn-quiz-primary" disabled>Comprobar respuesta</button>
+  <button type="button" id="quiz-next-btn" class="btn-quiz-secondary">Saltar texto →</button>
+  <a href="{{ '/materias/lengua-castellana/figuras-retoricas.html' | relative_url }}" class="btn-quiz-secondary">← Volver a la teoría</a>
+</div>
+
+<div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+<script src="{{ '/assets/js/ejercicios-figuras.js' | relative_url }}"></script>

@@ -413,6 +413,309 @@ a {
   padding-bottom: 0.35rem;
 }
 
+.content-card blockquote {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--subject-light);
+  border-left: 4px solid var(--subject-color);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-main);
+}
+
+.content-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.content-card th,
+.content-card td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.content-card th {
+  background: var(--subject-light);
+  color: var(--subject-color);
+  font-weight: 700;
+}
+
+.content-card tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.content-card figure {
+  margin: 1.5rem 0;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.content-card figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+}
+
+.content-card figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.figure-card {
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--subject-color);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  background: #ffffff;
+}
+
+.figure-card h3 {
+  margin: 0 0 0.4rem;
+  color: var(--subject-color);
+  font-size: 1.1rem;
+}
+
+.figure-card p {
+  margin: 0.35rem 0;
+}
+
+.figure-example {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--subject-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+.top-practice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+  background: var(--subject-light);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--subject-color);
+  border-radius: var(--radius-sm);
+}
+
+.top-practice-bar p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Interactive exercise styles */
+.quiz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.quiz-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.quiz-mode-btn {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-main);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-mode-btn.is-active {
+  background: var(--subject-color);
+  color: var(--subject-text);
+  border-color: var(--subject-color);
+}
+
+.quiz-score {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quiz-prompt-badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--subject-light);
+  color: var(--subject-color);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-text-box {
+  padding: 1.25rem 1.4rem;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--subject-color);
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-option-btn {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  background: var(--subject-light);
+  border-color: var(--subject-color);
+}
+
+.quiz-option-btn.is-selected {
+  background: var(--subject-color);
+  color: var(--subject-text);
+  border-color: var(--subject-color);
+  font-weight: 600;
+}
+
+.quiz-option-btn.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.quiz-option-btn.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.btn-quiz-primary {
+  padding: 0.6rem 1.2rem;
+  background: var(--subject-color);
+  color: var(--subject-text);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-quiz-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-quiz-secondary {
+  padding: 0.6rem 1.1rem;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-feedback {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.quiz-feedback.is-ok {
+  border-left: 4px solid #16a34a;
+  background: #f0fdf4;
+}
+
+.quiz-feedback.is-partial {
+  border-left: 4px solid #d97706;
+  background: #fffbeb;
+}
+
+.quiz-feedback.is-ko {
+  border-left: 4px solid #dc2626;
+  background: #fef2f2;
+}
+
+.quiz-feedback-title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.quiz-legend {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.quiz-legend li {
+  font-size: 0.93rem;
+}
+
+mark.hl-0 {
+  background: #fde047;
+  color: #1e293b;
+  padding: 0.08rem 0.25rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+mark.hl-1 {
+  background: #bae6fd;
+  color: #0f172a;
+  padding: 0.08rem 0.25rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
 .exercises-callout {
   margin-top: 2rem;
   padding: 1.25rem 1.5rem;

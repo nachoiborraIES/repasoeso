@@ -1,0 +1,1662 @@
+---
+layout: materia
+materia: geografia-e-historia
+title: "Ejercicios: El Imperio Romano e Hispania Antigua"
+---
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    corePlugins: {
+      preflight: false
+    },
+    theme: {
+      extend: {
+        colors: {
+          terracotta: {
+            50: '#fdf4f4',
+            100: '#fbe6e7',
+            600: '#9e2329',
+            700: '#8b1e24',
+            800: '#6e171c',
+            900: '#4f1014',
+          },
+          marble: {
+            50: '#fcfaf6',
+            100: '#f6f1e7',
+            200: '#eae1cf',
+            300: '#d8c9ae',
+          },
+          imperial: {
+            gold: '#b48327',
+            goldLight: '#f6ebd4',
+            blue: '#1e3a5f',
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .roman-border {
+    border-top: 4px solid #8b1e24;
+    border-bottom: 4px solid #b48327;
+  }
+  .fade-in {
+    animation: fadeIn 0.25s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<h1>Ejercicios: El Imperio Romano e Hispania Antigua</h1>
+<p>
+  Repasa los 10 apartados del tema con un test aleatorio de 10 preguntas o consulta la batería completa de 80 preguntas.
+</p>
+
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+  <div class="flex flex-wrap items-center gap-2">
+    <button id="btn-nav-quiz" onclick="switchView('quiz')" class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 transition cursor-pointer border-0">
+      Test Aleatorio (10)
+    </button>
+    <button id="btn-nav-bank" onclick="switchView('bank')" class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition cursor-pointer">
+      Banco de 80 Preguntas
+    </button>
+  </div>
+  <a href="{{ '/materias/geografia-e-historia/roma.html' | relative_url }}" class="btn-quiz-secondary">← Volver a la teoría</a>
+</div>
+
+<div class="space-y-6">
+
+    <!-- VISTA 1: CUESTIONARIO DE 10 PREGUNTAS ALEATORIAS -->
+    <section id="view-quiz" class="space-y-6">
+
+      <!-- Barra superior de estado y progreso -->
+      <div id="quiz-hud" class="bg-white rounded-2xl shadow-sm border border-marble-300 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span id="hud-counter" class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-terracotta-100 text-terracotta-800">
+              Pregunta 1 de 10
+            </span>
+            <span id="hud-type" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+              Tipo Test
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-sm font-semibold">
+            <span class="text-emerald-700">Aciertos: <strong id="hud-score">0</strong></span>
+            <button onclick="startNewQuiz()" title="Generar un nuevo test con 10 preguntas distintas al azar" class="text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer">
+              ↻ Nuevo test
+            </button>
+          </div>
+        </div>
+        <!-- Barra de progreso -->
+        <div class="w-full bg-marble-200 rounded-full h-2.5 overflow-hidden">
+          <div id="hud-progress" class="bg-terracotta-700 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de pregunta activa -->
+      <div id="question-card" class="bg-white rounded-2xl shadow-md border border-marble-300 p-5 sm:p-8 roman-border fade-in">
+        <div class="mb-3">
+          <span id="q-topic" class="inline-block text-xs font-semibold uppercase tracking-wider text-imperial-gold bg-imperial-goldLight px-3 py-1 rounded-md">
+            Apartado 1 · La Roma Antigua
+          </span>
+        </div>
+
+        <h2 id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">
+          Cargando pregunta...
+        </h2>
+
+        <!-- Zona de respuesta Tipo Test -->
+        <div id="mc-container" class="space-y-3 hidden"></div>
+
+        <!-- Zona de respuesta Corta -->
+        <div id="short-container" class="space-y-3 hidden">
+          <label for="short-input" class="block text-sm font-medium text-slate-600">
+            Escribe tu respuesta (no importa si usas mayúsculas, minúsculas o tildes):
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="short-input"
+              autocomplete="off"
+              placeholder="Escribe aquí tu respuesta..."
+              class="flex-1 rounded-xl border-2 border-slate-300 px-4 py-3 text-base text-slate-900 focus:border-terracotta-700 focus:outline-none transition"
+            />
+            <button
+              id="btn-submit-short"
+              onclick="submitShortAnswer()"
+              class="px-6 py-3 rounded-xl bg-terracotta-700 text-white font-semibold hover:bg-terracotta-800 active:scale-[0.99] transition shadow-sm cursor-pointer"
+            >
+              Comprobar
+            </button>
+          </div>
+          <p id="short-hint" class="text-xs text-slate-500 italic"></p>
+        </div>
+
+        <!-- Panel de retroalimentación inmediata -->
+        <div id="feedback-box" class="hidden mt-6 rounded-xl p-4 sm:p-5 border-l-4 fade-in">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="text-xl leading-none mt-0.5"></div>
+            <div class="flex-1">
+              <p id="feedback-title" class="font-bold text-base"></p>
+              <p id="feedback-expected" class="text-sm font-medium mt-1 hidden"></p>
+              <p id="feedback-explanation" class="text-sm mt-1.5 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón Siguiente / Ver resultados -->
+        <div id="next-action-bar" class="hidden mt-6 pt-4 border-t border-slate-200 flex justify-end">
+          <button
+            id="btn-next"
+            onclick="nextQuestion()"
+            class="px-6 py-3 rounded-xl bg-imperial-blue text-white font-semibold hover:bg-slate-800 transition shadow-sm flex items-center gap-2 cursor-pointer"
+          >
+            <span id="btn-next-label">Siguiente pregunta</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pantalla de Resultados Finales -->
+      <div id="results-card" class="hidden bg-white rounded-2xl shadow-md border border-marble-300 p-6 sm:p-8 roman-border fade-in">
+        <div class="text-center max-w-xl mx-auto">
+          <div id="res-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-imperial-goldLight text-terracotta-800 font-display text-2xl font-extrabold border-2 border-imperial-gold mb-4">
+            8/10
+          </div>
+          <h2 id="res-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            ¡Prueba completada!
+          </h2>
+          <p id="res-message" class="text-slate-600 mt-2 text-base">
+            Has completado las 10 preguntas aleatorias del tema.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 my-6 text-center">
+            <div class="bg-marble-100 rounded-xl p-3 border border-marble-200">
+              <div class="text-xs uppercase font-semibold text-slate-500">Nota</div>
+              <div id="res-grade" class="text-xl font-bold text-terracotta-800 mt-0.5">8,0</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+              <div class="text-xs uppercase font-semibold text-emerald-700">Aciertos</div>
+              <div id="res-correct" class="text-xl font-bold text-emerald-800 mt-0.5">8</div>
+            </div>
+            <div class="bg-rose-50 rounded-xl p-3 border border-rose-200">
+              <div class="text-xs uppercase font-semibold text-rose-700">Fallos</div>
+              <div id="res-wrong" class="text-xl font-bold text-rose-800 mt-0.5">2</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button
+              onclick="startNewQuiz()"
+              class="px-6 py-3 rounded-xl bg-terracotta-700 text-white font-semibold hover:bg-terracotta-800 transition shadow-sm cursor-pointer"
+            >
+              🎲 Generar otro test de 10 preguntas
+            </button>
+            <button
+              onclick="switchView('bank')"
+              class="px-5 py-3 rounded-xl bg-marble-100 text-slate-800 font-semibold border border-marble-300 hover:bg-marble-200 transition cursor-pointer"
+            >
+              📚 Repasar las 80 preguntas
+            </button>
+          </div>
+        </div>
+    <!-- VISTA 2: BANCO COMPLETO DE 80 PREGUNTAS PARA REPASO -->
+    <section id="view-bank" class="hidden space-y-5 fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-marble-300 p-5 sm:p-6 roman-border">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+              Batería completa de estudio (80 preguntas)
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Consulta todas las preguntas tipo test y de respuesta corta organizadas por los 10 apartados del tema.
+            </p>
+          </div>
+          <button onclick="switchView('quiz')" class="px-4 py-2.5 rounded-xl bg-terracotta-700 text-white text-sm font-semibold hover:bg-terracotta-800 transition self-start sm:self-auto cursor-pointer">
+            ← Volver al test aleatorio
+          </button>
+        </div>
+
+        <!-- Filtros por apartado y tipo -->
+        <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+          <select id="filter-topic" onchange="renderBank()" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white text-slate-800 focus:border-terracotta-700 focus:outline-none">
+            <option value="all">Todos los apartados (1 al 10)</option>
+          </select>
+          <select id="filter-type" onchange="renderBank()" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white text-slate-800 focus:border-terracotta-700 focus:outline-none">
+            <option value="all">Todos los tipos (Test y Respuesta corta)</option>
+            <option value="mc">Solo Tipo Test (40)</option>
+            <option value="short">Solo Respuesta Corta (40)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="bank-list" class="space-y-3"></div>
+    </section>
+
+</div>
+
+  <script>
+    /**
+     * BANCO DE 80 PREGUNTAS (40 Tipo Test + 40 Respuesta Corta)
+     * Cubre de forma exhaustiva los 10 apartados del Tema 3: El Imperio Romano e Hispania Antigua (2.º ESO).
+     */
+    const QUESTION_BANK = [
+      // --- APARTADO 1: LA ROMA ANTIGUA (6 preguntas: 3 MC + 3 Short) ---
+      {
+        id: 1,
+        topic: "1. La Roma Antigua",
+        type: "mc",
+        question: "¿Cuáles son las tres grandes etapas políticas de la historia de Roma por orden cronológico?",
+        options: [
+          "Monarquía, República e Imperio",
+          "República, Monarquía e Imperio",
+          "Imperio, República y Principado",
+          "Monarquía, Imperio y Democracia"
+        ],
+        answerIndex: 0,
+        explanation: "La historia de Roma se divide en Monarquía (753-509 a.C.), República (509-27 a.C.) e Imperio (27 a.C.-476 d.C.)."
+      },
+      {
+        id: 2,
+        topic: "1. La Roma Antigua",
+        type: "short",
+        question: "¿Qué pueblo habitaba al norte de Roma, en la región de Etruria, y llegó a aportar los tres últimos reyes de la Monarquía romana?",
+        acceptedAnswers: ["etruscos", "los etruscos", "etrusco"],
+        displayAnswer: "Los etruscos",
+        hint: "Pista: Su nombre empieza por E.",
+        explanation: "Los etruscos dominaron el centro-norte de la península itálica y ejercieron una gran influencia cultural y política sobre Roma."
+      },
+      {
+        id: 3,
+        topic: "1. La Roma Antigua",
+        type: "mc",
+        question: "¿Cómo se denominaba el conjunto de colonias fundadas por los griegos en el sur de la península itálica y Sicilia?",
+        options: [
+          "Magna Grecia",
+          "Hispania Ulterior",
+          "Galia Cisalpina",
+          "Lacio"
+        ],
+        answerIndex: 0,
+        explanation: "El sur de Italia y Sicilia recibieron el nombre de Magna Grecia debido a la abundancia de colonias griegas."
+      },
+      {
+        id: 4,
+        topic: "1. La Roma Antigua",
+        type: "short",
+        question: "¿En qué año terminó el Imperio Romano de Occidente, marcando el final de la Edad Antigua?",
+        acceptedAnswers: ["476", "476 dc", "476 d c", "ano 476", "el 476"],
+        displayAnswer: "476 d.C.",
+        hint: "Pista: Siglo V d.C.",
+        explanation: "En el año 476 d.C. fue depuesto Rómulo Augústulo, el último emperador romano de Occidente."
+      },
+      {
+        id: 5,
+        topic: "1. La Roma Antigua",
+        type: "mc",
+        question: "¿Entre qué años se desarrolló la etapa de la República romana?",
+        options: [
+          "Entre el 509 a.C. y el 27 a.C.",
+          "Entre el 753 a.C. y el 509 a.C.",
+          "Entre el 27 a.C. y el 476 d.C.",
+          "Entre el 218 a.C. y el 19 a.C."
+        ],
+        answerIndex: 0,
+        explanation: "La República comenzó en el 509 a.C. tras la expulsión de Tarquinio el Soberbio y terminó en el 27 a.C. cuando Octavio recibió el título de Augusto."
+      },
+      {
+        id: 6,
+        topic: "1. La Roma Antigua",
+        type: "short",
+        question: "Además de etruscos, latinos, griegos y cartagineses, ¿qué pueblo indoeuropeo habitaba en el extremo norte de la península itálica (valle del Po)?",
+        acceptedAnswers: ["celtas", "los celtas", "galos", "los galos"],
+        displayAnswer: "Los celtas (o galos)",
+        hint: "Pista: También habitaron el centro y norte de la península ibérica.",
+        explanation: "En el norte de la península itálica habitaban los celtas (llamados galos por los romanos), junto a umbros en el centro y samnitas más al sur."
+      },
+
+      // --- APARTADO 2: LA MONARQUÍA (6 preguntas: 3 MC + 3 Short) ---
+      {
+        id: 7,
+        topic: "2. La Monarquía (753-509 a.C.)",
+        type: "short",
+        question: "Según la leyenda, ¿en qué año antes de Cristo fundaron Rómulo y Remo la ciudad de Roma?",
+        acceptedAnswers: ["753", "753 ac", "753 a c", "ano 753", "ano 753 ac"],
+        displayAnswer: "753 a.C.",
+        hint: "Pista: Mediados del siglo VIII a.C.",
+        explanation: "La tradición sitúa la fundación de Roma en el año 753 a.C. sobre el monte Palatino."
+      },
+      {
+        id: 8,
+        topic: "2. La Monarquía (753-509 a.C.)",
+        type: "mc",
+        question: "¿Junto a qué río y sobre cuántas colinas surgió originalmente la ciudad de Roma?",
+        options: [
+          "Junto al río Tíber y sobre siete colinas",
+          "Junto al río Po y sobre cinco colinas",
+          "Junto al río Arno y sobre tres colinas",
+          "Junto al río Tíber y sobre doce colinas"
+        ],
+        answerIndex: 0,
+        explanation: "Roma nació de la unión de aldeas situadas en las Siete Colinas (Palatino, Capitolio, Aventino, Quirinal, Viminal, Esquilino y Celio) a orillas del río Tíber."
+      },
+      {
+        id: 9,
+        topic: "2. La Monarquía (753-509 a.C.)",
+        type: "short",
+        question: "¿Cómo se llamaba el séptimo y último rey de Roma, de origen etrusco, cuya expulsión dio paso a la República?",
+        acceptedAnswers: ["tarquinio el soberbio", "tarquino el soberbio", "lucio tarquinio el soberbio"],
+        displayAnswer: "Tarquinio el Soberbio",
+        hint: "Pista: Su apodo indica orgullo o arrogancia.",
+        explanation: "Tarquinio el Soberbio gobernó de forma tiránica y fue expulsado por una revuelta en el 509 a.C."
+      },
+      {
+        id: 10,
+        topic: "2. La Monarquía (753-509 a.C.)",
+        type: "mc",
+        question: "¿Cuántos reyes gobernaron Roma durante la Monarquía según la tradición histórica?",
+        options: [
+          "Siete reyes (cuatro latinos/sabinos y tres etruscos)",
+          "Cinco reyes (todos de origen latino)",
+          "Doce reyes (seis latinos y seis griegos)",
+          "Siete reyes (todos de origen etrusco)"
+        ],
+        answerIndex: 0,
+        explanation: "Los cuatro primeros fueron latinos/sabinos (Rómulo, Numa Pompilio, Tulio Hostilio y Anco Marcio) y los tres últimos etruscos (Tarquinio Prisco, Servio Tulio y Tarquinio el Soberbio)."
+      },
+      {
+        id: 11,
+        topic: "2. La Monarquía (753-509 a.C.)",
+        type: "short",
+        question: "¿Qué rey etrusco construyó la primera gran muralla defensiva de Roma conocida como la Muralla Serviana?",
+        acceptedAnswers: ["servio tulio", "servio"],
+        displayAnswer: "Servio Tulio",
+        hint: "Pista: Su nombre está en el propio nombre de la muralla.",
+        explanation: "El rey etrusco Servio Tulio rodeó las siete colinas de Roma con la llamada Muralla Serviana."
+      },
+      {
+        id: 12,
+        topic: "2. La Monarquía (753-509 a.C.)",
+        type: "mc",
+        question: "¿Qué célebre escultura de bronce simboliza el mito de la fundación de Roma con Rómulo y Remo?",
+        options: [
+          "La Loba Capitolina",
+          "La Dama de Elche",
+          "El Augusto de Prima Porta",
+          "El Toro de Guisando"
+        ],
+        answerIndex: 0,
+        explanation: "Según la leyenda, los gemelos Rómulo y Remo fueron arrojados al río Tíber y salvados y amamantados por una loba (Lupa Capitolina)."
+      },
+
+      // --- APARTADO 3: LA REPÚBLICA (12 preguntas: 6 MC + 6 Short) ---
+      {
+        id: 13,
+        topic: "3. La República (509-27 a.C.)",
+        type: "mc",
+        question: "¿Qué magistrados dirigían el gobierno de la República romana y mandaban el ejército?",
+        options: [
+          "Los cónsules",
+          "Los cuestores",
+          "Los ediles",
+          "Los pretores"
+        ],
+        answerIndex: 0,
+        explanation: "Cada año se elegían dos cónsules que ejercían la máxima autoridad civil y militar."
+      },
+      {
+        id: 14,
+        topic: "3. La República (509-27 a.C.)",
+        type: "short",
+        question: "¿Cuál era la institución más prestigiosa de la República romana, formada por antiguos magistrados que dirigían la política exterior y las finanzas?",
+        acceptedAnswers: ["senado", "el senado"],
+        displayAnswer: "El Senado",
+        hint: "Pista: Sus iniciales aparecen en el emblema SPQR (Senatus Populusque Romanus).",
+        explanation: "El Senado aconsejaba a los magistrados, controlaba el tesoro público y decidía sobre la paz y la guerra."
+      },
+      {
+        id: 15,
+        topic: "3. La República (509-27 a.C.)",
+        type: "mc",
+        question: "¿Qué cargo se creó en el 494 a.C. para defender los derechos de los plebeyos frente a los abusos de los patricios?",
+        options: [
+          "Tribuno de la plebe",
+          "Dictador",
+          "Censor",
+          "Pretor urbano"
+        ],
+        answerIndex: 0,
+        explanation: "Los tribunos de la plebe tenían derecho de veto sobre cualquier decisión que perjudicara a los plebeyos."
+      },
+      {
+        id: 16,
+        topic: "3. La República (509-27 a.C.)",
+        type: "short",
+        question: "¿Qué importante código legal escrito lograron los plebeyos en el año 451 a.C.?",
+        acceptedAnswers: ["doce tablas", "las doce tablas", "ley de las doce tablas", "ley de las 12 tablas", "12 tablas"],
+        displayAnswer: "La Ley de las Doce Tablas",
+        hint: "Pista: Recibe su nombre por el número de tablas de bronce o madera en las que se grabó.",
+        explanation: "La Ley de las Doce Tablas puso las leyes por escrito para evitar que los patricios las interpretaran a su antojo."
+      },
+      {
+        id: 17,
+        topic: "3. La República (509-27 a.C.)",
+        type: "mc",
+        question: "¿Contra qué potencia mediterránea se enfrentó Roma en las tres Guerras Púnicas (siglos III-II a.C.)?",
+        options: [
+          "Cartago",
+          "Macedonia",
+          "Egipto",
+          "Persia"
+        ],
+        answerIndex: 0,
+        explanation: "Las Guerras Púnicas enfrentaron a Roma y Cartago por el dominio del Mediterráneo occidental."
+      },
+      {
+        id: 18,
+        topic: "3. La República (509-27 a.C.)",
+        type: "short",
+        question: "¿Qué famoso general cartaginés cruzó los Alpes con elefantes para atacar Italia durante la Segunda Guerra Púnica?",
+        acceptedAnswers: ["anibal", "anibal barca"],
+        displayAnswer: "Aníbal",
+        hint: "Pista: Antes de cruzar los Alpes atacó Sagunto en el 219 a.C.",
+        explanation: "Aníbal Barca derrotó repetidamente a los romanos en Italia, aunque finalmente Cartago fue vencida."
+      },
+      {
+        id: 19,
+        topic: "3. La República (509-27 a.C.)",
+        type: "mc",
+        question: "¿Quién lideró la mayor rebelión de esclavos contra la República romana en el siglo I a.C.?",
+        options: [
+          "Espartaco",
+          "Viriato",
+          "Tiberio Graco",
+          "Pompeyo"
+        ],
+        answerIndex: 0,
+        explanation: "Espartaco fue un gladiador que encabezó una gran sublevación de esclavos en Italia (73-71 a.C.)."
+      },
+      {
+        id: 20,
+        topic: "3. La República (509-27 a.C.)",
+        type: "short",
+        question: "¿Qué general romano venció a Pompeyo en una guerra civil, fue nombrado dictador perpetuo y murió asesinado en el 44 a.C.?",
+        acceptedAnswers: ["julio cesar", "cesar", "cayo julio cesar"],
+        displayAnswer: "Julio César",
+        hint: "Pista: Conquistó las Galias antes de enfrentarse a Pompeyo.",
+        explanation: "Julio César concentró todo el poder tras vencer a Pompeyo, hasta que un grupo de senadores lo asesinó en el 44 a.C."
+      },
+      {
+        id: 21,
+        topic: "3. La República (509-27 a.C.)",
+        type: "mc",
+        question: "¿Cuál era la función de los pretores y los cuestores en las magistraturas republicanas?",
+        options: [
+          "Los pretores impartían justicia y los cuestores recaudaban impuestos",
+          "Los pretores mandaban el ejército y los cuestores limpiaban las calles",
+          "Los pretores vetaban leyes y los cuestores dirigían el Senado",
+          "Los pretores organizaban las carreras del circo y los cuestores eran sacerdotes"
+        ],
+        answerIndex: 0,
+        explanation: "En la República, los cónsules gobernaban, los pretores impartían justicia, los cuestores llevaban las finanzas e impuestos y los ediles administraban las ciudades."
+      },
+      {
+        id: 22,
+        topic: "3. La República (509-27 a.C.)",
+        type: "short",
+        question: "¿Cómo se llamaban las asambleas populares donde los ciudadanos romanos votaban las leyes y elegían a los magistrados?",
+        acceptedAnswers: ["comicios", "los comicios", "asambleas", "comicios o asambleas"],
+        displayAnswer: "Comicios (o asambleas)",
+        hint: "Pista: Empieza por C.",
+        explanation: "Los comicios eran las asambleas de ciudadanos que elegían a los magistrados y aprobaban las leyes."
+      },
+      {
+        id: 23,
+        topic: "3. La República (509-27 a.C.)",
+        type: "mc",
+        question: "¿Qué lograron los plebeyos en el año 367 a.C. tras décadas de lucha política contra los patricios?",
+        options: [
+          "Que al menos uno de los dos cónsules pudiera ser plebeyo",
+          "La expulsión definitiva de los patricios de Roma",
+          "El reparto gratuito de trigo para todos los esclavos",
+          "La abolición del Senado romano"
+        ],
+        answerIndex: 0,
+        explanation: "Tras los tribunos (494 a.C.) y las Doce Tablas (451 a.C.), en el 367 a.C. se aprobó que uno de los dos cónsules fuera plebeyo."
+      },
+      {
+        id: 24,
+        topic: "3. La República (509-27 a.C.)",
+        type: "short",
+        question: "¿Qué dos hermanos tribunos de la plebe impulsaron reformas agrarias para repartir tierras entre los campesinos pobres entre el 133 y el 121 a.C.?",
+        acceptedAnswers: ["los gracos", "gracos", "tiberio y cayo graco", "hermanos graco", "los hermanos graco"],
+        displayAnswer: "Los hermanos Graco (Tiberio y Cayo Graco)",
+        hint: "Pista: Su apellido empieza por G.",
+        explanation: "Tiberio y Cayo Graco intentaron aprobar leyes de reparto de tierras para frenar la ruina de los campesinos, pero ambos fueron asesinados."
+      },
+
+      // --- APARTADO 4: EL IMPERIO (9 preguntas: 4 MC + 5 Short) ---
+      {
+        id: 25,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "short",
+        question: "¿Qué título recibió Octavio en el año 27 a.C. al convertirse en el primer emperador de Roma?",
+        acceptedAnswers: ["augusto", "octavio augusto", "cesar augusto"],
+        displayAnswer: "Augusto",
+        hint: "Pista: De su nombre deriva el octavo mes del año.",
+        explanation: "Octavio recibió el título honorífico de Augusto ('venerable') en el 27 a.C., inaugurando el Imperio."
+      },
+      {
+        id: 26,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "mc",
+        question: "¿Cómo se conoce al largo periodo de estabilidad, seguridad y prosperidad que vivió el Imperio durante los siglos I y II d.C.?",
+        options: [
+          "Pax Romana",
+          "Res Publica",
+          "Tetrarquía",
+          "Dominado"
+        ],
+        answerIndex: 0,
+        explanation: "Durante la Pax Romana (siglos I-II d.C.) apenas hubo conflictos internos y se consolidó la romanización."
+      },
+      {
+        id: 27,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "short",
+        question: "¿Cómo se llama el proceso por el cual los pueblos conquistados adoptaron la lengua, las leyes y las costumbres de Roma?",
+        acceptedAnswers: ["romanizacion", "la romanizacion"],
+        displayAnswer: "Romanización",
+        hint: "Pista: Fue impulsada por el latín, el ejército, las ciudades y las calzadas.",
+        explanation: "La romanización unificó culturalmente a todos los territorios del Imperio."
+      },
+      {
+        id: 28,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "mc",
+        question: "¿Bajo qué emperador de origen hispano alcanzó el Imperio Romano su máxima extensión territorial en el año 117 d.C.?",
+        options: [
+          "Trajano",
+          "Nerón",
+          "Diocleciano",
+          "Rómulo Augústulo"
+        ],
+        answerIndex: 0,
+        explanation: "Con Trajano (nacido en Itálica) el Imperio alcanzó su mayor tamaño tras conquistar Dacia y Mesopotamia."
+      },
+      {
+        id: 29,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "short",
+        question: "¿Qué emperador dividió definitivamente el Imperio en Occidente y Oriente en el año 395 d.C.?",
+        acceptedAnswers: ["teodosio", "teodosio i", "teodosio el grande"],
+        displayAnswer: "Teodosio",
+        hint: "Pista: También oficializó el cristianismo en el 380 d.C.",
+        explanation: "En el 395 d.C. Teodosio repartió el Imperio entre sus dos hijos: Occidente (capital Roma) y Oriente (capital Constantinopla)."
+      },
+      {
+        id: 30,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "mc",
+        question: "¿Cuál fue la capital del Imperio Romano de Oriente tras la división del año 395 d.C.?",
+        options: [
+          "Constantinopla",
+          "Alejandría",
+          "Atenas",
+          "Rávena"
+        ],
+        answerIndex: 0,
+        explanation: "Constantinopla (antigua Bizancio) fue la capital del Imperio de Oriente, que sobrevivió hasta 1453."
+      },
+      {
+        id: 31,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "short",
+        question: "¿Cómo se llamaba el último emperador del Imperio Romano de Occidente, depuesto en el año 476 d.C.?",
+        acceptedAnswers: ["romulo augustulo", "romulo"],
+        displayAnswer: "Rómulo Augústulo",
+        hint: "Pista: Su nombre une el del fundador de Roma y el diminutivo del primer emperador.",
+        explanation: "En el 476 d.C. el jefe germánico Odoacro depuso al joven emperador Rómulo Augústulo."
+      },
+      {
+        id: 32,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "mc",
+        question: "¿Cuál de las siguientes NO fue una causa de la crisis del siglo III d.C. en el Imperio Romano?",
+        options: [
+          "La expansión de grandes conquistas en América",
+          "Las continuas guerras civiles por el trono",
+          "Los ataques de los pueblos germánicos y persas en las fronteras",
+          "El abandono de las ciudades hacia el campo"
+        ],
+        answerIndex: 0,
+        explanation: "En el siglo III se frenaron las conquistas, estallaron guerras civiles, atacaron germanos y persas (que capturaron al emperador Valeriano) y se despoblaron las ciudades."
+      },
+      {
+        id: 33,
+        topic: "4. El Imperio (27 a.C.-476 d.C.)",
+        type: "short",
+        question: "¿Qué emperador romano fue derrotado y capturado por los persas durante la crisis del siglo III d.C.?",
+        acceptedAnswers: ["valeriano", "emperador valeriano"],
+        displayAnswer: "Valeriano",
+        hint: "Pista: Su rendición quedó esculpida en un famoso relieve rupestre persa.",
+        explanation: "La captura del emperador Valeriano por los persas en el 260 d.C. simbolizó la debilidad del Imperio en el siglo III."
+      },
+
+      // --- APARTADO 5: ACTIVIDADES ECONÓMICAS (7 preguntas: 4 MC + 3 Short) ---
+      {
+        id: 34,
+        topic: "5. Actividades económicas",
+        type: "mc",
+        question: "¿Qué tres cultivos formaban la base de la agricultura romana (la tríada mediterránea)?",
+        options: [
+          "Cereal, vid y olivo",
+          "Maíz, patata y tomate",
+          "Arroz, algodón y caña de azúcar",
+          "Trigo, lino y girasol"
+        ],
+        answerIndex: 0,
+        explanation: "El cereal (pan), la vid (vino) y el olivo (aceite) eran los productos esenciales de la dieta mediterránea."
+      },
+      {
+        id: 35,
+        topic: "5. Actividades económicas",
+        type: "short",
+        question: "¿Cómo se llamaban las grandes explotaciones agrarias trabajadas mayoritariamente por esclavos?",
+        acceptedAnswers: ["latifundios", "latifundio", "los latifundios"],
+        displayAnswer: "Latifundios",
+        hint: "Pista: Eran extensiones muy grandes de tierra pertenecientes a ricos propietarios.",
+        explanation: "Junto a las pequeñas propiedades y las villae, los latifundios concentraban gran parte de la producción agrícola."
+      },
+      {
+        id: 36,
+        topic: "5. Actividades económicas",
+        type: "mc",
+        question: "¿Qué célebre explotación minera romana de oro se encuentra en la actual provincia de León?",
+        options: [
+          "Las Médulas",
+          "Riotinto",
+          "Almadén",
+          "Cartago Nova"
+        ],
+        answerIndex: 0,
+        explanation: "Las Médulas fueron la mayor mina de oro a cielo abierto del Imperio Romano."
+      },
+      {
+        id: 37,
+        topic: "5. Actividades económicas",
+        type: "short",
+        question: "¿Cómo se llamaba la popular salsa romana elaborada con salazón de pescado y vísceras fermentadas?",
+        acceptedAnswers: ["garum", "el garum"],
+        displayAnswer: "Garum",
+        hint: "Pista: Aparece en mosaicos con la inscripción 'CAVE GARVM'.",
+        explanation: "El garum se fabricaba en factorías costeras (como en Hispania) y se exportaba a todo el Imperio."
+      },
+      {
+        id: 38,
+        topic: "5. Actividades económicas",
+        type: "mc",
+        question: "¿Cómo se denominaban las asociaciones de artesanos del mismo oficio en las ciudades romanas?",
+        options: [
+          "Collegia",
+          "Comicios",
+          "Latifundios",
+          "Legiones"
+        ],
+        answerIndex: 0,
+        explanation: "Los artesanos (alfareros, herreros, vidrieros, orfebres) se agrupaban en asociaciones profesionales llamadas collegia."
+      },
+      {
+        id: 39,
+        topic: "5. Actividades económicas",
+        type: "short",
+        question: "¿Qué nombre recibían las explotaciones agrarias y residencias rurales de tamaño pequeño o mediano en el campo romano?",
+        acceptedAnswers: ["villae", "villa", "las villae", "villas"],
+        displayAnswer: "Villae (villas)",
+        hint: "Pista: En latín plural termina en -ae.",
+        explanation: "Las villae combinaban una parte residencial para el propietario y otra dedicada a las labores agrícolas y ganaderas."
+      },
+      {
+        id: 40,
+        topic: "5. Actividades económicas",
+        type: "mc",
+        question: "¿Cuáles eran dos de las monedas más utilizadas en el comercio de todo el Imperio Romano?",
+        options: [
+          "El denario y el sestercio",
+          "El dracma y el óbolo",
+          "El maravedí y el doblón",
+          "El talento y el siclo"
+        ],
+        answerIndex: 0,
+        explanation: "El comercio marítimo y terrestre se vio muy favorecido por una moneda única imperial, destacando el denario (plata) y el sestercio (bronce/latón)."
+      },
+
+      // --- APARTADO 6: LA SOCIEDAD ROMANA (5 preguntas: 2 MC + 3 Short) ---
+      {
+        id: 41,
+        topic: "6. La sociedad romana",
+        type: "mc",
+        question: "¿Qué grupos formaban parte de los ciudadanos privilegiados en Roma?",
+        options: [
+          "Senadores, patricios y militares",
+          "Campesinos y artesanos",
+          "Libertos y esclavos",
+          "Mujeres y extranjeros"
+        ],
+        answerIndex: 0,
+        explanation: "Dentro de los ciudadanos con derechos, la élite privilegiada estaba compuesta por senadores, patricios y altos mandos militares."
+      },
+      {
+        id: 42,
+        topic: "6. La sociedad romana",
+        type: "short",
+        question: "¿Qué nombre recibían los antiguos esclavos a los que su dueño había concedido la libertad?",
+        acceptedAnswers: ["libertos", "liberto", "los libertos"],
+        displayAnswer: "Libertos",
+        hint: "Pista: Aunque eran libres, seguían incluidos en el grupo de los no ciudadanos.",
+        explanation: "Los libertos obtenían la libertad personal mediante la manumisión, aunque mantenían vínculos con su antiguo amo."
+      },
+      {
+        id: 43,
+        topic: "6. La sociedad romana",
+        type: "mc",
+        question: "En la sociedad romana, ¿a qué categoría jurídica pertenecían las mujeres?",
+        options: [
+          "No ciudadanos (carecían de derechos políticos)",
+          "Ciudadanos privilegiados con derecho a voto",
+          "Magistrados municipales",
+          "Miembros de la plebe con derecho a ser cónsules"
+        ],
+        answerIndex: 0,
+        explanation: "Las mujeres no tenían derechos políticos ni podían ocupar magistraturas, aunque disfrutaban de mayor libertad social que en Grecia."
+      },
+      {
+        id: 44,
+        topic: "6. La sociedad romana",
+        type: "short",
+        question: "¿Qué grupo social constituía la mayoría de los ciudadanos libres (campesinos y artesanos) sin pertenecer a la élite privilegiada?",
+        acceptedAnswers: ["plebe", "la plebe", "plebeyos", "los plebeyos"],
+        displayAnswer: "La plebe (o plebeyos)",
+        hint: "Pista: Empieza por P.",
+        explanation: "La plebe estaba formada por campesinos, artesanos y pequeños comerciantes."
+      },
+      {
+        id: 45,
+        topic: "6. La sociedad romana",
+        type: "short",
+        question: "¿Qué grupo ocupaba el escalón más bajo de los no ciudadanos en Roma, careciendo de libertad y siendo propiedad de un amo?",
+        acceptedAnswers: ["esclavos", "los esclavos", "esclavo"],
+        displayAnswer: "Los esclavos",
+        hint: "Pista: Solían ser prisioneros de guerra o hijos de esclavos.",
+        explanation: "Los esclavos eran considerados mercancía sin derechos y constituían la mano de obra fundamental en minas, latifundios y tareas domésticas."
+      },
+
+      // --- APARTADO 7: LAS CIUDADES ROMANAS (6 preguntas: 3 MC + 3 Short) ---
+      {
+        id: 46,
+        topic: "7. Las ciudades romanas",
+        type: "short",
+        question: "¿Cómo se llamaba la calle principal que atravesaba una ciudad romana de norte a sur?",
+        acceptedAnswers: ["cardo", "el cardo", "cardo maximus"],
+        displayAnswer: "Cardo (Cardo Maximus)",
+        hint: "Pista: Se cruzaba perpendicularmente con el decumano.",
+        explanation: "El cardo (norte-sur) y el decumano (este-oeste) eran los dos ejes principales del plano ortogonal romano."
+      },
+      {
+        id: 47,
+        topic: "7. Las ciudades romanas",
+        type: "mc",
+        question: "¿Qué espacio se situaba en el cruce entre el cardo y el decumano y funcionaba como centro político, religioso y comercial de la ciudad?",
+        options: [
+          "El foro",
+          "El circo",
+          "Las termas",
+          "La insula"
+        ],
+        answerIndex: 0,
+        explanation: "El foro era la gran plaza pública donde se alzaban los templos, la basílica, la curia y el mercado."
+      },
+      {
+        id: 48,
+        topic: "7. Las ciudades romanas",
+        type: "short",
+        question: "¿Qué nombre recibían los edificios de viviendas de varios pisos donde residían las clases populares en las ciudades romanas?",
+        acceptedAnswers: ["insulae", "insula", "las insulae"],
+        displayAnswer: "Insulae",
+        hint: "Pista: En latín significa literalmente 'islas' o manzanas de casas.",
+        explanation: "Las insulae eran bloques de apartamentos construidos con ladrillo y madera, a diferencia de las domus unifamiliares de los ricos."
+      },
+      {
+        id: 49,
+        topic: "7. Las ciudades romanas",
+        type: "mc",
+        question: "¿Para qué espectáculo se utilizaban los circos romanos?",
+        options: [
+          "Carreras de carros y cuadrigas",
+          "Luchas de gladiadores y fieras",
+          "Representaciones teatrales de comedias",
+          "Reuniones del Senado"
+        ],
+        answerIndex: 0,
+        explanation: "Los circos tenían planta alargada para las carreras de caballos y carros, mientras que los gladiadores luchaban en los anfiteatros."
+      },
+      {
+        id: 50,
+        topic: "7. Las ciudades romanas",
+        type: "short",
+        question: "¿Cómo se llamaba la calle principal que cruzaba la ciudad romana en dirección este-oeste?",
+        acceptedAnswers: ["decumano", "el decumano", "decumanus", "decumanus maximus"],
+        displayAnswer: "Decumano (Decumanus Maximus)",
+        hint: "Pista: Se cruzaba en ángulo recto con el cardo.",
+        explanation: "El decumano (este-oeste) y el cardo (norte-sur) organizaban el trazado en cuadrícula de las ciudades romanas."
+      },
+      {
+        id: 51,
+        topic: "7. Las ciudades romanas",
+        type: "mc",
+        question: "¿En qué edificio público de las ciudades romanas se celebraban las luchas de gladiadores y las cacerías de fieras?",
+        options: [
+          "En el anfiteatro",
+          "En el teatro",
+          "En la basílica",
+          "En la curia"
+        ],
+        answerIndex: 0,
+        explanation: "Los anfiteatros (como el Coliseo de Roma) tenían planta ovalada y gradas alrededor de la arena para los combates de gladiadores."
+      },
+
+      // --- APARTADO 8: RELIGIÓN Y CULTURA (9 preguntas: 4 MC + 5 Short) ---
+      {
+        id: 52,
+        topic: "8. Religión y cultura",
+        type: "mc",
+        question: "¿Qué tres dioses formaban la Tríada Capitolina en la religión oficial romana?",
+        options: [
+          "Júpiter, Juno y Minerva",
+          "Marte, Venus y Mercurio",
+          "Neptuno, Plutón y Ceres",
+          "Zeus, Hera y Atenea"
+        ],
+        answerIndex: 0,
+        explanation: "Júpiter (padre de los dioses), Juno (su esposa) y Minerva (sabiduría) integraban la Tríada Capitolina."
+      },
+      {
+        id: 53,
+        topic: "8. Religión y cultura",
+        type: "short",
+        question: "¿Qué edicto promulgó el emperador Constantino en el año 313 d.C. para conceder la libertad religiosa a los cristianos?",
+        acceptedAnswers: ["edicto de milan", "el edicto de milan", "milan"],
+        displayAnswer: "Edicto de Milán",
+        hint: "Pista: Lleva el nombre de una ciudad del norte de Italia.",
+        explanation: "El Edicto de Milán (313 d.C.) puso fin a las persecuciones contra los cristianos."
+      },
+      {
+        id: 54,
+        topic: "8. Religión y cultura",
+        type: "mc",
+        question: "¿Qué emperador convirtió el cristianismo en la religión oficial del Imperio mediante el Edicto de Tesalónica (380 d.C.)?",
+        options: [
+          "Teodosio I",
+          "Diocleciano",
+          "Augusto",
+          "Nerón"
+        ],
+        answerIndex: 0,
+        explanation: "Mediante el Edicto de Tesalónica (380 d.C.), Teodosio I prohibió los cultos paganos y oficializó el cristianismo."
+      },
+      {
+        id: 55,
+        topic: "8. Religión y cultura",
+        type: "short",
+        question: "¿Cómo se llamaban los espíritus de los antepasados venerados en la religión privada dentro de los hogares romanos?",
+        acceptedAnswers: ["manes", "los manes", "dioses manes"],
+        displayAnswer: "Manes",
+        hint: "Pista: Se veneraban junto a los lares (protectores del hogar).",
+        explanation: "En el altar doméstico (larario) las familias rendían culto a los manes (antepasados) y a los lares (protectores de la casa)."
+      },
+      {
+        id: 56,
+        topic: "8. Religión y cultura",
+        type: "mc",
+        question: "¿Cuál de los siguientes personajes fue un famoso filósofo hispanorromano nacido en Córdoba?",
+        options: [
+          "Séneca",
+          "Galeno",
+          "Virgilio",
+          "Tito Livio"
+        ],
+        answerIndex: 0,
+        explanation: "Séneca fue filósofo; Galeno destacó en medicina; Virgilio en poesía y Tito Livio en historia."
+      },
+      {
+        id: 57,
+        topic: "8. Religión y cultura",
+        type: "short",
+        question: "¿Cómo se llamaban las galerías subterráneas excavadas fuera de las ciudades donde se reunían y enterraban los primeros cristianos durante las persecuciones?",
+        acceptedAnswers: ["catacumbas", "las catacumbas", "catacumba"],
+        displayAnswer: "Catacumbas",
+        hint: "Pista: Empieza por C.",
+        explanation: "Durante las persecuciones (como la de Diocleciano), los cristianos se refugiaban y celebraban sus ritos en las catacumbas."
+      },
+      {
+        id: 58,
+        topic: "8. Religión y cultura",
+        type: "mc",
+        question: "¿Cómo se llaman las lenguas actuales que derivan directamente del latín (como el castellano, valenciano, gallego, francés, italiano o portugués)?",
+        options: [
+          "Lenguas románicas",
+          "Lenguas germánicas",
+          "Lenguas prerromanas",
+          "Lenguas semíticas"
+        ],
+        answerIndex: 0,
+        explanation: "El latín se extendió por todo el Imperio y con el paso de los siglos evolucionó dando origen a las distintas lenguas románicas."
+      },
+      {
+        id: 59,
+        topic: "8. Religión y cultura",
+        type: "short",
+        question: "¿Qué famoso médico de la época imperial romana sentó las bases de la medicina occidental durante siglos?",
+        acceptedAnswers: ["galeno"],
+        displayAnswer: "Galeno",
+        hint: "Pista: Hoy en día se usa su nombre como sinónimo de médico.",
+        explanation: "En la cultura romana destacaron el médico Galeno, el filósofo Séneca, el poeta Virgilio y el historiador Tito Livio."
+      },
+      {
+        id: 60,
+        topic: "8. Religión y cultura",
+        type: "short",
+        question: "¿Qué emperador romano ordenó una de las persecuciones más duras contra los cristianos a finales del siglo III y comienzos del IV d.C.?",
+        acceptedAnswers: ["diocleciano"],
+        displayAnswer: "Diocleciano",
+        hint: "Pista: Gobernó justo antes de Constantino.",
+        explanation: "Diocleciano impulsó una gran persecución contra los cristianos por negarse a practicar el culto imperial."
+      },
+
+      // --- APARTADO 9: EL ARTE ROMANO (8 preguntas: 4 MC + 4 Short) ---
+      {
+        id: 61,
+        topic: "9. El arte romano",
+        type: "mc",
+        question: "¿Qué material constructivo innovador utilizaron los romanos para levantar grandes bóvedas y cúpulas como la del Panteón?",
+        options: [
+          "El cemento u hormigón romano",
+          "El adobe cocido al sol",
+          "El hierro forjado",
+          "La madera de cedro"
+        ],
+        answerIndex: 0,
+        explanation: "El uso del cemento (opus caementicium) permitió cubrir espacios enormes con arcos, bóvedas y cúpulas."
+      },
+      {
+        id: 62,
+        topic: "9. El arte romano",
+        type: "short",
+        question: "¿Cómo se llamaban las pequeñas piezas de piedra, mármol o vidrio coloreado con las que se elaboraban los mosaicos romanos?",
+        acceptedAnswers: ["teselas", "las teselas", "tesela"],
+        displayAnswer: "Teselas",
+        hint: "Pista: Empieza por T.",
+        explanation: "Los mosaicos decoraban los suelos de casas y edificios públicos uniendo miles de pequeñas teselas."
+      },
+      {
+        id: 63,
+        topic: "9. El arte romano",
+        type: "mc",
+        question: "¿Qué diferencia principal existe entre el retrato escultórico romano de época republicana y el de época imperial?",
+        options: [
+          "El republicano es muy realista y el imperial tiende a ser idealizado",
+          "El republicano es de madera y el imperial siempre de bronce",
+          "El republicano es abstracto y el imperial geométrico",
+          "En la República solo se esculpían dioses y en el Imperio solo animales"
+        ],
+        answerIndex: 0,
+        explanation: "En la República se representaban fielmente las arrugas y rasgos reales (ej. Junio Bruto); en el Imperio se idealizaba al emperador (ej. Sabina o Augusto)."
+      },
+      {
+        id: 64,
+        topic: "9. El arte romano",
+        type: "short",
+        question: "¿Qué dos ciudades romanas quedaron sepultadas por la erupción del Vesubio y conservan las mejores muestras de pintura mural romana?",
+        acceptedAnswers: ["pompeya y herculano", "herculano y pompeya"],
+        displayAnswer: "Pompeya y Herculano",
+        hint: "Pista: Una es Pompeya y la otra empieza por H.",
+        explanation: "Las cenizas del volcán Vesubio (79 d.C.) preservaron intactas las pinturas al fresco de las viviendas de Pompeya y Herculano."
+      },
+      {
+        id: 65,
+        topic: "9. El arte romano",
+        type: "mc",
+        question: "¿Qué famoso templo romano de planta circular destaca por su gigantesca cúpula semiesférica abierta por un óculo central?",
+        options: [
+          "El Panteón de Roma",
+          "El Partenón de Atenas",
+          "El Teatro de Mérida",
+          "El Templo de Luxor"
+        ],
+        answerIndex: 0,
+        explanation: "El Panteón de Agripa en Roma es la obra cumbre de la arquitectura abovedada y de cúpulas del Imperio Romano."
+      },
+      {
+        id: 66,
+        topic: "9. El arte romano",
+        type: "short",
+        question: "Además de los tres órdenes griegos (dórico, jónico y corintio), ¿qué orden arquitectónico propio incorporaron los romanos (de fuste liso y basa)?",
+        acceptedAnswers: ["toscano", "orden toscano", "el orden toscano"],
+        displayAnswer: "Orden toscano",
+        hint: "Pista: Su nombre recuerda a la región italiana de la Toscana (antigua Etruria).",
+        explanation: "Los romanos utilizaron los órdenes griegos dórico, jónico y corintio, además del orden toscano de herencia etrusca."
+      },
+      {
+        id: 67,
+        topic: "9. El arte romano",
+        type: "mc",
+        question: "¿Cuál de los siguientes monumentos es un célebre relieve histórico conmemorativo que narra las victorias militares de un emperador en Dacia?",
+        options: [
+          "La Columna de Trajano",
+          "La Dama de Baza",
+          "La Muralla Serviana",
+          "El Palacio de Cancho Roano"
+        ],
+        answerIndex: 0,
+        explanation: "Junto al Ara Pacis y el Arco de Tito, la Columna de Trajano es el mejor ejemplo de relieve histórico narrativo romano."
+      },
+      {
+        id: 68,
+        topic: "9. El arte romano",
+        type: "short",
+        question: "¿Qué tipo de monumentos conmemorativos levantaban los romanos en las ciudades y calzadas para celebrar las victorias militares de un general o emperador (como el de Tito o Constantino)?",
+        acceptedAnswers: ["arcos de triunfo", "arco de triunfo", "los arcos de triunfo"],
+        displayAnswer: "Arcos de triunfo",
+        hint: "Pista: Tienen uno o tres vanos cubiertos por arcos de medio punto.",
+        explanation: "Los arcos de triunfo y las columnas historiadas eran monumentos conmemorativos destinados a glorificar las victorias de Roma."
+      },
+
+      // --- APARTADO 10: LA HISPANIA ANTIGUA (12 preguntas: 6 MC + 6 Short) ---
+      {
+        id: 69,
+        topic: "10. La Hispania Antigua",
+        type: "mc",
+        question: "¿Qué pueblo colonizador fundó Gadir (Cádiz) y Malaka (Málaga) en el sur peninsular a partir del siglo IX a.C.?",
+        options: [
+          "Los fenicios",
+          "Los griegos",
+          "Los celtas",
+          "Los romanos"
+        ],
+        answerIndex: 0,
+        explanation: "Los fenicios llegaron desde el Mediterráneo oriental buscando metales y salazón de pescado, fundando factorías como Gadir, Malaka, Sexi y Abdera."
+      },
+      {
+        id: 70,
+        topic: "10. La Hispania Antigua",
+        type: "short",
+        question: "¿Cómo se llamaban los poblados fortificados con viviendas de planta circular propios de los pueblos celtas del norte y centro peninsular?",
+        acceptedAnswers: ["castros", "castro", "los castros"],
+        displayAnswer: "Castros",
+        hint: "Pista: Muy abundantes en Galicia, Asturias y la Meseta.",
+        explanation: "Los celtas vivían en castros elevados y fortificados, mientras que los iberos habitaban en oppida."
+      },
+      {
+        id: 71,
+        topic: "10. La Hispania Antigua",
+        type: "mc",
+        question: "¿A qué cultura prerromana pertenecen las célebres esculturas de la Dama de Elche y la Dama de Baza?",
+        options: [
+          "A los iberos",
+          "A los celtas",
+          "A los fenicios",
+          "A los cartagineses"
+        ],
+        answerIndex: 0,
+        explanation: "Los iberos habitaron la costa mediterránea y el sur peninsular, destacando por su escultura funeraria y religiosa como las Damas y exvotos."
+      },
+      {
+        id: 72,
+        topic: "10. La Hispania Antigua",
+        type: "short",
+        question: "¿Qué líder lusitano encabezó la resistencia contra los romanos durante la segunda fase de la conquista de Hispania (154-133 a.C.)?",
+        acceptedAnswers: ["viriato"],
+        displayAnswer: "Viriato",
+        hint: "Pista: Los romanos lo llamaron 'Terror Romanorum'.",
+        explanation: "Viriato dirigió con éxito la guerra de guerrillas contra Roma hasta que fue asesinado a traición."
+      },
+      {
+        id: 73,
+        topic: "10. La Hispania Antigua",
+        type: "mc",
+        question: "¿En qué tres provincias dividió Augusto Hispania en el año 27 a.C.?",
+        options: [
+          "Tarraconensis, Lusitania y Baetica",
+          "Hispania Citerior e Hispania Ulterior",
+          "Gallaecia, Cartaginensis y Balearica",
+          "Baetica, Mauretania y Gallia"
+        ],
+        answerIndex: 0,
+        explanation: "En el 197 a.C. eran 2 (Citerior y Ulterior); en el 27 a.C. Augusto creó 3 (Tarraconensis, Lusitania y Baetica); y en el siglo IV d.C. pasaron a ser 6."
+      },
+      {
+        id: 74,
+        topic: "10. La Hispania Antigua",
+        type: "short",
+        question: "¿Cuál fue la primera civilización peninsular, desarrollada en el sur entre los siglos VIII y VI a.C. y famosa por su riqueza en metales y tesoros como el de El Carambolo?",
+        acceptedAnswers: ["tartessos", "tartesos"],
+        displayAnswer: "Tartessos",
+        hint: "Pista: Su área de influencia se situaba en el valle del Guadalquivir y el suroeste.",
+        explanation: "Tartessos floreció entre los siglos VIII y VI a.C. gracias al comercio de metales con los fenicios, dejando palacios como Cancho Roano y tesoros como Aliseda y El Carambolo."
+      },
+      {
+        id: 75,
+        topic: "10. La Hispania Antigua",
+        type: "mc",
+        question: "¿Qué colonias fundaron los griegos en la costa mediterránea peninsular a partir del siglo VIII a.C. para comerciar con aceite y vino?",
+        options: [
+          "Emporion, Rodes y Hemeroskopeion",
+          "Gadir, Malaka y Sexi",
+          "Cartago Nova, Ebussus y Magona",
+          "Numancia, Segovia y Astúrica"
+        ],
+        answerIndex: 0,
+        explanation: "Los griegos fundaron Emporion (Ampurias), Rodes (Rosas) y Hemeroskopeion (Dénia), mientras que los cartagineses fundaron Cartago Nova, Akra Leuka, Ebussus y Magona."
+      },
+      {
+        id: 76,
+        topic: "10. La Hispania Antigua",
+        type: "short",
+        question: "¿Qué ciudad celtíbera resistió heroicamente el asedio romano hasta su caída en el año 133 a.C., poniendo fin a la segunda fase de la conquista?",
+        acceptedAnswers: ["numancia"],
+        displayAnswer: "Numancia",
+        hint: "Pista: Situada cerca de la actual Soria, fue cercada por Escipión Emiliano.",
+        explanation: "La caída de Numancia en el 133 a.C. y la muerte de Viriato permitieron a Roma controlar el centro y oeste de Hispania."
+      },
+      {
+        id: 77,
+        topic: "10. La Hispania Antigua",
+        type: "mc",
+        question: "¿Con qué hecho comenzó la presencia militar romana en Hispania en el año 216 a.C. durante la Segunda Guerra Púnica?",
+        options: [
+          "El desembarco de Escipión en Emporion tras el ataque de Aníbal a Sagunto",
+          "La conquista de las islas Baleares por Julio César",
+          "La derrota de los cántabros en los Picos de Europa",
+          "La fundación de Augusta Emérita por Augusto"
+        ],
+        answerIndex: 0,
+        explanation: "Tras atacar Aníbal la ciudad aliada de Sagunto (219 a.C.), el general romano Escipión desembarcó en Emporion en el 216 a.C. para cortar los suministros cartagineses."
+      },
+      {
+        id: 78,
+        topic: "10. La Hispania Antigua",
+        type: "short",
+        question: "¿Cómo se llamaban las ciudades fortificadas en lugares elevados propias de los pueblos iberos?",
+        acceptedAnswers: ["oppida", "oppidum", "los oppida"],
+        displayAnswer: "Oppida",
+        hint: "Pista: Término latino en plural que empieza por O.",
+        explanation: "Los iberos vivían en ciudades fortificadas llamadas oppida gobernadas por reyes, usaban moneda y escritura y esculpieron toros y damas."
+      },
+      {
+        id: 79,
+        topic: "10. La Hispania Antigua",
+        type: "mc",
+        question: "¿Qué pueblos del norte peninsular fueron los últimos en ser sometidos por Roma bajo el mando del emperador Augusto (29-19 a.C.)?",
+        options: [
+          "Cántabros y astures (junto a los galaicos)",
+          "Turdetanos y bastetanos",
+          "Layetanos e indigetes",
+          "Tartesios y fenicios"
+        ],
+        answerIndex: 0,
+        explanation: "En la tercera etapa de la conquista (guerras cántabro-astures, culminadas en el 19 a.C.), Augusto sometió la franja cantábrica."
+      },
+      {
+        id: 80,
+        topic: "10. La Hispania Antigua",
+        type: "short",
+        question: "¿Cómo se llamaban las columnas cilíndricas de piedra colocadas al borde de las calzadas romanas para indicar las distancias en millas?",
+        acceptedAnswers: ["miliarios", "miliario", "los miliarios"],
+        displayAnswer: "Miliarios",
+        hint: "Pista: Su nombre viene de 'milla' (mil pasos romanos).",
+        explanation: "Los miliarios señalizaban las calzadas que unían ciudades hispanas como Tarraco, Caesar Augusta, Augusta Emérita, Hispalis o Astúrica Augusta."
+      }
+    ];
+
+    // Estado del cuestionario
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let userHistory = [];
+    let lastQuizIds = new Set();
+
+    /**
+     * Baraja un array con el algoritmo Fisher-Yates sin mutar el original.
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Normaliza cadenas de texto para validar respuestas cortas con flexibilidad
+     * (elimina tildes, signos de puntuación, mayúsculas y espacios redundantes).
+     */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[.,;:¡!¿?()"'-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /**
+     * Inicia una nueva partida seleccionando 10 preguntas al azar del banco de 50.
+     * Prioriza preguntas que no hayan salido en el intento inmediatamente anterior.
+     */
+    function startNewQuiz() {
+      const freshPool = QUESTION_BANK.filter(q => !lastQuizIds.has(q.id));
+      const sourcePool = freshPool.length >= 10 ? freshPool : QUESTION_BANK;
+      const selected = shuffleArray(sourcePool).slice(0, 10);
+
+      lastQuizIds = new Set(selected.map(q => q.id));
+
+      // Para las preguntas tipo test, barajamos también sus opciones manteniendo el índice correcto
+      currentQuiz = selected.map(q => {
+        if (q.type === "mc") {
+          const indexedOptions = q.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.answerIndex
+          }));
+          const shuffledOptions = shuffleArray(indexedOptions);
+          return {
+            ...q,
+            shuffledOptions,
+            correctOptionIndex: shuffledOptions.findIndex(o => o.isCorrect)
+          };
+        }
+        return { ...q };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      answeredCurrent = false;
+      userHistory = [];
+
+      document.getElementById("results-card").classList.add("hidden");
+      document.getElementById("quiz-hud").classList.remove("hidden");
+      document.getElementById("question-card").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    /**
+     * Renderiza la pregunta actual en pantalla.
+     */
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      answeredCurrent = false;
+
+      // Actualizar HUD
+      document.getElementById("hud-counter").textContent = `Pregunta ${currentIndex + 1} de ${currentQuiz.length}`;
+      document.getElementById("hud-type").textContent = q.type === "mc" ? "Tipo Test" : "Respuesta Corta";
+      document.getElementById("hud-score").textContent = score;
+      document.getElementById("hud-progress").style.width = `${((currentIndex + 1) / currentQuiz.length) * 100}%`;
+
+      // Animación suave de tarjeta
+      const card = document.getElementById("question-card");
+      card.classList.remove("fade-in");
+      void card.offsetWidth;
+      card.classList.add("fade-in");
+
+      // Contenido de la pregunta
+      document.getElementById("q-topic").textContent = q.topic;
+      document.getElementById("q-text").textContent = q.question;
+
+      // Ocultar feedback y botón siguiente
+      document.getElementById("feedback-box").classList.add("hidden");
+      document.getElementById("next-action-bar").classList.add("hidden");
+
+      const mcContainer = document.getElementById("mc-container");
+      const shortContainer = document.getElementById("short-container");
+
+      if (q.type === "mc") {
+        shortContainer.classList.add("hidden");
+        mcContainer.classList.remove("hidden");
+        mcContainer.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+        q.shuffledOptions.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.idx = idx;
+          btn.onclick = () => selectMultipleChoice(idx);
+          btn.className = "mc-option w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-marble-50/60 hover:border-terracotta-700 hover:bg-terracotta-50/40 transition flex items-start gap-3.5 cursor-pointer group";
+          btn.innerHTML = `
+            <span class="option-badge shrink-0 w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center group-hover:border-terracotta-700 group-hover:text-terracotta-800 transition">
+              ${letters[idx]}
+            </span>
+            <span class="text-slate-800 font-medium text-sm sm:text-base pt-0.5">${opt.text}</span>
+          `;
+          mcContainer.appendChild(btn);
+        });
+      } else {
+        mcContainer.classList.add("hidden");
+        shortContainer.classList.remove("hidden");
+
+        const input = document.getElementById("short-input");
+        const submitBtn = document.getElementById("btn-submit-short");
+        input.value = "";
+        input.disabled = false;
+        input.className = "flex-1 rounded-xl border-2 border-slate-300 px-4 py-3 text-base text-slate-900 focus:border-terracotta-700 focus:outline-none transition";
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+        document.getElementById("short-hint").textContent = q.hint || "";
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    /**
+     * Evalúa una opción elegida en preguntas tipo test.
+     */
+    function selectMultipleChoice(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = currentQuiz[currentIndex];
+      const isCorrect = selectedIdx === q.correctOptionIndex;
+      if (isCorrect) {
+        score++;
+        document.getElementById("hud-score").textContent = score;
+      }
+
+      const buttons = document.querySelectorAll("#mc-container .mc-option");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer", "hover:border-terracotta-700", "hover:bg-terracotta-50/40");
+        const badge = btn.querySelector(".option-badge");
+
+        if (idx === q.correctOptionIndex) {
+          btn.classList.remove("border-slate-200", "bg-marble-50/60");
+          btn.classList.add("border-emerald-600", "bg-emerald-50");
+          badge.classList.remove("bg-white", "border-slate-300", "text-slate-700");
+          badge.classList.add("bg-emerald-600", "border-emerald-600", "text-white");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove("border-slate-200", "bg-marble-50/60");
+          btn.classList.add("border-rose-600", "bg-rose-50");
+          badge.classList.remove("bg-white", "border-slate-300", "text-slate-700");
+          badge.classList.add("bg-rose-600", "border-rose-600", "text-white");
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      userHistory.push({
+        question: q.question,
+        topic: q.topic,
+        type: "Tipo Test",
+        userAnswer: q.shuffledOptions[selectedIdx].text,
+        correctAnswer: q.shuffledOptions[q.correctOptionIndex].text,
+        isCorrect,
+        explanation: q.explanation
+      });
+
+      showFeedback(isCorrect, q.shuffledOptions[q.correctOptionIndex].text, q.explanation);
+    }
+
+    /**
+     * Evalúa la respuesta escrita en preguntas de respuesta corta.
+     */
+    function submitShortAnswer() {
+      if (answeredCurrent) return;
+
+      const input = document.getElementById("short-input");
+      const rawValue = input.value.trim();
+
+      if (!rawValue) {
+        input.focus();
+        input.classList.add("border-amber-500");
+        return;
+      }
+
+      answeredCurrent = true;
+      const q = currentQuiz[currentIndex];
+      const normalizedUser = normalizeText(rawValue);
+
+      const isCorrect = q.acceptedAnswers.some(ans => normalizeText(ans) === normalizedUser);
+
+      if (isCorrect) {
+        score++;
+        document.getElementById("hud-score").textContent = score;
+        input.classList.remove("border-slate-300", "border-amber-500");
+        input.classList.add("border-emerald-600", "bg-emerald-50", "text-emerald-950", "font-semibold");
+      } else {
+        input.classList.remove("border-slate-300", "border-amber-500");
+        input.classList.add("border-rose-600", "bg-rose-50", "text-rose-950");
+      }
+
+      input.disabled = true;
+      const submitBtn = document.getElementById("btn-submit-short");
+      submitBtn.disabled = true;
+      submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+
+      userHistory.push({
+        question: q.question,
+        topic: q.topic,
+        type: "Respuesta Corta",
+        userAnswer: rawValue,
+        correctAnswer: q.displayAnswer,
+        isCorrect,
+        explanation: q.explanation
+      });
+
+      showFeedback(isCorrect, q.displayAnswer, q.explanation);
+    }
+
+    /**
+     * Muestra el cuadro de retroalimentación tras contestar.
+     */
+    function showFeedback(isCorrect, correctAnswerText, explanation) {
+      const box = document.getElementById("feedback-box");
+      const icon = document.getElementById("feedback-icon");
+      const title = document.getElementById("feedback-title");
+      const expected = document.getElementById("feedback-expected");
+      const expEl = document.getElementById("feedback-explanation");
+
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-600", "text-emerald-950", "bg-rose-50", "border-rose-600", "text-rose-950");
+
+      if (isCorrect) {
+        box.classList.add("bg-emerald-50", "border-emerald-600", "text-emerald-950");
+        icon.textContent = "✅";
+        title.textContent = "¡Respuesta correcta!";
+        expected.classList.add("hidden");
+      } else {
+        box.classList.add("bg-rose-50", "border-rose-600", "text-rose-950");
+        icon.textContent = "❌";
+        title.textContent = "Respuesta incorrecta";
+        expected.textContent = `Respuesta correcta: ${correctAnswerText}`;
+        expected.classList.remove("hidden");
+      }
+
+      expEl.textContent = explanation;
+
+      const nextBar = document.getElementById("next-action-bar");
+      const nextLabel = document.getElementById("btn-next-label");
+      nextLabel.textContent = currentIndex < currentQuiz.length - 1 ? "Siguiente pregunta" : "Ver resultados finales";
+      nextBar.classList.remove("hidden");
+    }
+
+    /**
+     * Avanza a la siguiente pregunta o muestra el resumen final.
+     */
+    function nextQuestion() {
+      if (currentIndex < currentQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    /**
+     * Muestra la pantalla de puntuación y revisión de respuestas.
+     */
+    function showResults() {
+      document.getElementById("quiz-hud").classList.add("hidden");
+      document.getElementById("question-card").classList.add("hidden");
+      const resultsCard = document.getElementById("results-card");
+      resultsCard.classList.remove("hidden");
+
+      const total = currentQuiz.length;
+      const wrong = total - score;
+      const grade = ((score / total) * 10).toFixed(1).replace(".", ",");
+
+      document.getElementById("res-badge").textContent = `${score}/${total}`;
+      document.getElementById("res-grade").textContent = grade;
+      document.getElementById("res-correct").textContent = score;
+      document.getElementById("res-wrong").textContent = wrong;
+
+      let heading = "¡Buen trabajo!";
+      let message = "Sigue practicando con nuevos intentos aleatorios para dominar todo el tema.";
+      if (score === 10) {
+        heading = "¡Matrícula de Honor en Roma!";
+        message = "Has acertado las 10 preguntas sin ningún fallo. ¡Dominas el tema a la perfección!";
+      } else if (score >= 8) {
+        heading = "¡Sobresaliente, ciudadano romano!";
+        message = "Tienes un dominio excelente tanto de la historia de Roma como de Hispania.";
+      } else if (score >= 5) {
+        heading = "¡Prueba superada!";
+        message = "Vas por buen camino. Revisa los fallos abajo y prueba otro test aleatorio.";
+      } else {
+        heading = "Necesitas repasar un poco más";
+        message = "Revisa las explicaciones de tus fallos o consulta el banco de 50 preguntas antes de repetir.";
+      }
+
+      document.getElementById("res-heading").textContent = heading;
+      document.getElementById("res-message").textContent = message;
+
+      const list = document.getElementById("res-review-list");
+      list.innerHTML = "";
+      userHistory.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-xl border ${item.isCorrect ? "bg-emerald-50/60 border-emerald-200" : "bg-rose-50/60 border-rose-200"}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-1">
+            <span class="text-slate-500">${idx + 1}. ${item.topic} (${item.type})</span>
+            <span class="${item.isCorrect ? "text-emerald-700" : "text-rose-700"}">
+              ${item.isCorrect ? "✔ Correcta" : "✘ Incorrecta"}
+            </span>
+          </div>
+          <p class="font-semibold text-slate-900 text-sm mb-1.5">${item.question}</p>
+          <p class="text-xs text-slate-700">
+            <strong>Tu respuesta:</strong> <span class="${item.isCorrect ? "text-emerald-800" : "text-rose-800 line-through"}">${item.userAnswer}</span>
+            ${!item.isCorrect ? ` · <strong class="text-emerald-800">Correcta:</strong> ${item.correctAnswer}` : ""}
+          </p>
+          <p class="text-xs text-slate-600 mt-1 italic">${item.explanation}</p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    /**
+     * Cambia entre la vista de cuestionario aleatorio y el banco completo de 50 preguntas.
+     */
+    function switchView(viewName) {
+      const viewQuiz = document.getElementById("view-quiz");
+      const viewBank = document.getElementById("view-bank");
+      const btnQuiz = document.getElementById("btn-nav-quiz");
+      const btnBank = document.getElementById("btn-nav-bank");
+
+      if (viewName === "quiz") {
+        viewQuiz.classList.remove("hidden");
+        viewBank.classList.add("hidden");
+        btnQuiz.className = "px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 transition cursor-pointer";
+        btnBank.className = "px-3.5 py-2 rounded-lg text-sm font-semibold bg-terracotta-900/70 text-marble-100 border border-terracotta-600 hover:bg-terracotta-700 transition cursor-pointer";
+      } else {
+        viewQuiz.classList.add("hidden");
+        viewBank.classList.remove("hidden");
+        btnBank.className = "px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 transition cursor-pointer";
+        btnQuiz.className = "px-3.5 py-2 rounded-lg text-sm font-semibold bg-terracotta-900/70 text-marble-100 border border-terracotta-600 hover:bg-terracotta-700 transition cursor-pointer";
+        renderBank();
+      }
+    }
+
+    /**
+     * Inicializa el selector de temas y renderiza la lista filtrada del banco de 50 preguntas.
+     */
+    function initBankFilters() {
+      const select = document.getElementById("filter-topic");
+      const topics = [...new Set(QUESTION_BANK.map(q => q.topic))];
+      topics.forEach(topic => {
+        const opt = document.createElement("option");
+        opt.value = topic;
+        opt.textContent = topic;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderBank() {
+      const topicFilter = document.getElementById("filter-topic").value;
+      const typeFilter = document.getElementById("filter-type").value;
+      const container = document.getElementById("bank-list");
+      container.innerHTML = "";
+
+      const filtered = QUESTION_BANK.filter(q => {
+        const matchTopic = topicFilter === "all" || q.topic === topicFilter;
+        const matchType = typeFilter === "all" || q.type === typeFilter;
+        return matchTopic && matchType;
+      });
+
+      filtered.forEach(q => {
+        const correctText = q.type === "mc" ? q.options[q.answerIndex] : q.displayAnswer;
+        const item = document.createElement("div");
+        item.className = "bg-white rounded-xl border border-marble-300 p-4 sm:p-5 shadow-xs";
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-semibold text-imperial-gold bg-imperial-goldLight px-2.5 py-0.5 rounded">
+              #${q.id} · ${q.topic}
+            </span>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-600">
+              ${q.type === "mc" ? "Tipo Test" : "Respuesta Corta"}
+            </span>
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-2">${q.question}</p>
+          <div class="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+            <strong>Respuesta:</strong> ${correctText}
+          </div>
+          <p class="text-xs text-slate-600 mt-2">${q.explanation}</p>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // Permitir enviar respuesta corta con Enter y avanzar con Enter si ya está respondida
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const viewQuizVisible = !document.getElementById("view-quiz").classList.contains("hidden");
+        const questionCardVisible = !document.getElementById("question-card").classList.contains("hidden");
+        if (!viewQuizVisible || !questionCardVisible) return;
+
+        const q = currentQuiz[currentIndex];
+        if (!answeredCurrent && q && q.type === "short") {
+          e.preventDefault();
+          submitShortAnswer();
+        } else if (answeredCurrent) {
+          e.preventDefault();
+          nextQuestion();
+        }
+      }
+    });
+
+    // Arranque inicial
+    window.addEventListener("DOMContentLoaded", () => {
+      initBankFilters();
+      startNewQuiz();
+    });
+  </script>

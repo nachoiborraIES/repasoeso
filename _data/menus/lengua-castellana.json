@@ -4,24 +4,15 @@
     "url": "index.html"
   },
   {
-    "titulo": "Ortografía y Morfología",
+    "titulo": "Literatura",
     "hijos": [
-      { "titulo": "Reglas generales de acentuación", "url": "index.html" },
-      { "titulo": "Categorías gramaticales", "url": "index.html" }
+      { "titulo": "Figuras retóricas o literarias", "url": "figuras-retoricas.html" }
     ]
   },
   {
-    "titulo": "Sintaxis",
+    "titulo": "Ortografía",
     "hijos": [
-      { "titulo": "La oración simple", "url": "index.html" },
-      { "titulo": "Oraciones compuestas", "url": "index.html" }
-    ]
-  },
-  {
-    "titulo": "Literatura y Comentario de Texto",
-    "hijos": [
-      { "titulo": "Géneros y figuras literarias", "url": "index.html" },
-      { "titulo": "Edad Media y Siglo de Oro", "url": "index.html" }
+      { "titulo": "Acentuación", "url": "acentuacion.html" }
     ]
   }
 ]
