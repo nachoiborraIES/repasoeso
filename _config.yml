@@ -5,7 +5,6 @@ baseurl: "/repasoeso"
 url: "https://nachoiborraies.github.io"
 
 markdown: kramdown
-permalink: pretty
 
 # Configuración de Google AdSense (activar cuando se disponga de ID de cliente y bloque)
 adsense:
