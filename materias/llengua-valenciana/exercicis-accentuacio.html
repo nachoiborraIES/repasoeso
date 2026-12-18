@@ -1,0 +1,35 @@
+---
+layout: materia
+materia: llengua-valenciana
+title: "Exercicis: Accentuació"
+---
+<h1>Exercicis d'accentuació</h1>
+<p>
+  Practica les regles generals d'accentuació del valencià (agudes, planes i esdrúixoles), la distinció entre
+  accent obert i tancat, i els casos específics (diacrítics, interrogatius i adverbis en <em>-ment</em>).
+</p>
+
+<div class="quiz-controls">
+  <div class="quiz-mode-group" role="group" aria-label="Mode de pràctica">
+    <button type="button" class="quiz-mode-btn is-active" data-mode="todos">Tots (48)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="general">Regles generals (28)</button>
+    <button type="button" class="quiz-mode-btn" data-mode="especial">Casos específics (20)</button>
+  </div>
+  <div id="quiz-score" class="quiz-score">Encerts: 0 / 0</div>
+</div>
+
+<div id="quiz-prompt-badge" class="quiz-prompt-badge">Carregant exercici...</div>
+
+<div id="quiz-text-box" class="quiz-text-box"></div>
+
+<div id="quiz-options" class="quiz-options" aria-label="Opcions d'accentuació"></div>
+
+<div class="quiz-actions">
+  <button type="button" id="quiz-check-btn" class="btn-quiz-primary" disabled>Comprovar resposta</button>
+  <button type="button" id="quiz-next-btn" class="btn-quiz-secondary">Saltar paraula →</button>
+  <a href="{{ '/materias/llengua-valenciana/accentuacio.html' | relative_url }}" class="btn-quiz-secondary">← Tornar a la teoria</a>
+</div>
+
+<div id="quiz-feedback" class="quiz-feedback" hidden></div>
+
+<script src="{{ '/assets/js/ejercicios-accentuacio-va.js' | relative_url }}"></script>
